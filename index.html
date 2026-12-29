@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<meta name="description" content="Apps Store - Liquid Glass Android uygulama mağazası">
+<title>Apps Store | Liquid Glass</title>
+
+<style>
+:root{
+ --bg:#070c19;
+ --glass:rgba(255,255,255,.075);
+ --glass2:rgba(255,255,255,.11);
+ --border:rgba(255,255,255,.14);
+ --blue:#48aaff;
+ --text:#f5f8ff;
+ --muted:#a5b5ce;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ background:
+ radial-gradient(ellipse at 15% 10%,rgba(25,116,255,.23),transparent 40%),
+ radial-gradient(ellipse at 90% 45%,rgba(0,198,255,.13),transparent 40%),
+ radial-gradient(ellipse at 45% 100%,rgba(82,70,255,.15),transparent 45%),
+ var(--bg);
+ min-height:100vh;
+ background-attachment:fixed;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+header{
+ position:sticky;
+ top:0;
+ z-index:10;
+ background:rgba(7,12,25,.68);
+ backdrop-filter:blur(24px);
+ -webkit-backdrop-filter:blur(24px);
+ border-bottom:1px solid var(--border);
+}
+.nav{
+ max-width:1050px;
+ margin:auto;
+ padding:18px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+.logo{
+ font-size:26px;
+ font-weight:800;
+ letter-spacing:-1px;
+}
+.logo span{color:var(--blue)}
+.nav-tag{
+ font-size:12px;
+ color:#b8c9df;
+ background:var(--glass);
+ border:1px solid var(--border);
+ padding:8px 13px;
+ border-radius:30px;
+}
+main{
+ max-width:1050px;
+ margin:auto;
+ padding:25px 17px 50px;
+}
+.glass{
+ background:var(--glass);
+ border:1px solid var(--border);
+ backdrop-filter:blur(22px);
+ -webkit-backdrop-filter:blur(22px);
+ box-shadow:0 12px 40px rgba(0,0,0,.18),
+ inset 0 1px 0 rgba(255,255,255,.08);
+}
+.hero{
+ position:relative;
+ overflow:hidden;
+ padding:32px 25px;
+ border-radius:28px;
+}
+.hero:before{
+ content:"";
+ position:absolute;
+ width:220px;height:220px;
+ right:-60px;top:-100px;
+ border-radius:50%;
+ background:rgba(45,158,255,.35);
+ filter:blur(65px);
+}
+.hero-label{
+ display:inline-block;
+ padding:8px 13px;
+ border-radius:30px;
+ background:rgba(60,157,255,.13);
+ border:1px solid rgba(87,174,255,.3);
+ color:#8acaff;
+ font-size:12px;
+ position:relative;
+}
+.hero h1{
+ font-size:clamp(29px,5vw,44px);
+ line-height:1.15;
+ margin:19px 0 12px;
+ position:relative;
+}
+.hero h1 span{
+ background:linear-gradient(90deg,#55b7ff,#a1d8ff);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+.hero p{
+ color:var(--muted);
+ max-width:570px;
+ line-height:1.65;
+ position:relative;
+}
+.search{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:14px 17px;
+ margin-top:23px;
+ border-radius:16px;
+ background:rgba(0,0,0,.2);
+ border:1px solid var(--border);
+ position:relative;
+}
+.search input{
+ width:100%;
+ background:transparent;
+ border:0;
+ outline:0;
+ color:white;
+ font-size:15px;
+}
+.search input::placeholder{color:#9aabc3}
+.section{
+ margin-top:29px;
+}
+.section-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-bottom:15px;
+}
+.section-head h2{
+ font-size:21px;
+ margin:0;
+}
+.small{
+ font-size:12px;
+ color:var(--muted);
+}
+.categories{
+ display:flex;
+ gap:10px;
+ overflow-x:auto;
+ padding-bottom:5px;
+}
+.cat{
+ flex-shrink:0;
+ color:#d4e1f3;
+ background:var(--glass);
+ border:1px solid var(--border);
+ border-radius:30px;
+ padding:10px 17px;
+}
+.cat.active{
+ background:rgba(43,145,255,.24);
+ border-color:rgba(79,171,255,.55);
+ color:white;
+ box-shadow:0 0 17px rgba(36,139,255,.15);
+}
+.apps{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+ gap:15px;
+}
+.app{
+ border-radius:23px;
+ padding:19px;
+ position:relative;
+ overflow:hidden;
+ transition:transform .2s,border-color .2s;
+}
+.app:hover{
+ transform:translateY(-3px);
+ border-color:rgba(89,178,255,.5);
+}
+.app-top{
+ display:flex;
+ align-items:center;
+ gap:14px;
+}
+.app-icon{
+ width:62px;
+ height:62px;
+ flex-shrink:0;
+ display:grid;
+ place-items:center;
+ font-size:30px;
+ border-radius:19px;
+ background:linear-gradient(145deg,rgba(61,156,255,.32),rgba(36,67,130,.28));
+ border:1px solid rgba(255,255,255,.15);
+ box-shadow:inset 0 1px 8px rgba(255,255,255,.1);
+}
+.app-info{min-width:0}
+.app-info h3{
+ font-size:19px;
+ margin:0 0 7px;
+}
+.app-info p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.5;
+ margin:0;
+}
+.version{
+ color:#78c5ff;
+ font-weight:bold;
+ font-size:14px;
+ margin-top:19px;
+}
+.status{
+ color:var(--muted);
+ font-size:12px;
+ margin-top:9px;
+}
+.download{
+ display:block;
+ text-align:center;
+ margin-top:17px;
+ padding:14px;
+ border-radius:14px;
+ color:white;
+ font-weight:bold;
+ background:linear-gradient(110deg,rgba(24,133,255,.88),rgba(65,176,255,.7));
+ border:1px solid rgba(255,255,255,.25);
+ box-shadow:0 5px 22px rgba(27,125,255,.2),
+ inset 0 1px 0 rgba(255,255,255,.25);
+}
+.download:active{transform:scale(.98)}
+.refresh{
+ padding:10px 15px;
+ color:white;
+ border-radius:13px;
+ background:var(--glass2);
+ border:1px solid var(--border);
+}
+.refresh:disabled{opacity:.5}
+.empty{
+ padding:25px;
+ text-align:center;
+ color:var(--muted);
+ border-radius:20px;
+}
+footer{
+ border-top:1px solid var(--border);
+ text-align:center;
+ padding:30px 15px;
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+}
+@media(max-width:500px){
+ main{padding:18px 13px 35px}
+ .hero{padding:25px 19px}
+ .app{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="nav">
+  <div class="logo">Apps <span>Store.</span></div>
+  <div class="nav-tag">✦ Liquid Glass</div>
+ </div>
+</header>
+
+<main>
+
+<section class="hero glass">
+ <div class="hero-label">✦ Yeni nesil uygulama mağazası</div>
+ <h1>Uygulamalarını<br><span>keşfet ve indir.</span></h1>
+ <p>Android uygulamalarına tek noktadan ulaş.
+ Yeni sürümleri keşfet ve uygulamalarını güncel tut.</p>
+
+ <div class="search">
+  <span>⌕</span>
+  <input id="search" type="search"
+   placeholder="Mağazada uygulama ara..."
+   oninput="renderApps()">
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head">
+  <h2>Kategoriler</h2>
+ </div>
+ <div class="categories">
+  <button class="cat active" onclick="setCategory('Tümü',this)">Tümü</button>
+  <button class="cat" onclick="setCategory('Araçlar',this)">Araçlar</button>
+  <button class="cat" onclick="setCategory('Güvenlik',this)">Güvenlik</button>
+  <button class="cat" onclick="setCategory('Diğer',this)">Diğer</button>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head">
+  <div>
+   <h2>Uygulamalar</h2>
+   <div class="small">Senin seçtiğin Android uygulamaları</div>
+  </div>
+  <button class="refresh" id="refresh" onclick="loadApps()">↻ Yenile</button>
+ </div>
+
+ <div class="apps" id="apps">
+  <div class="empty glass">Uygulamalar yükleniyor...</div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <strong>Apps Store</strong><br>
+ Liquid Glass Experience<br>
+ © 2026 Apps Store · Android uygulama platformu
+</footer>
+
+<script>
+
+// MAĞAZAYA EKLENEN UYGULAMALAR
+// Yeni uygulamalar için bu listeye kayıt ekle.
+
+const applications=[
+ {
+  name:"Wifi Device",
+  description:"Ağ kontrol ve bağlı cihaz tarama uygulaması.",
+  icon:"📶",
+  category:"Araçlar",
+  owner:"Mustafaktas96",
+  repo:"WiFiDeviceScanner"
+ }
+];
+
+let releases=[];
+let selectedCategory="Tümü";
+
+function setCategory(category,button){
+ selectedCategory=category;
+ document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
+ button.classList.add("active");
+ renderApps();
+}
+
+function renderApps(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const container=document.getElementById("apps");
+
+ const filtered=applications.filter(app=>
+  (selectedCategory==="Tümü"||app.category===selectedCategory)&&
+  (app.name.toLowerCase().includes(query)||
+   app.description.toLowerCase().includes(query))
+ );
+
+ container.innerHTML="";
+
+ if(!filtered.length){
+  container.innerHTML='<div class="empty glass">Uygulama bulunamadı.</div>';
+  return;
+ }
+
+ filtered.forEach(app=>{
+  const data=releases.find(x=>x.repo===app.repo);
+  const card=document.createElement("article");
+  card.className="app glass";
+
+  const top=document.createElement("div");
+  top.className="app-top";
+
+  const icon=document.createElement("div");
+  icon.className="app-icon";
+  icon.textContent=app.icon;
+
+  const info=document.createElement("div");
+  info.className="app-info";
+
+  const name=document.createElement("h3");
+  name.textContent=app.name;
+
+  const desc=document.createElement("p");
+  desc.textContent=app.description;
+
+  info.append(name,desc);
+  top.append(icon,info);
+
+  const version=document.createElement("div");
+  version.className="version";
+  version.textContent=data?
+   "En son sürüm: "+data.tag:"Sürüm bilgisi yükleniyor...";
+
+  const status=document.createElement("div");
+  status.className="status";
+  status.textContent=data?
+   "Yayın tarihi: "+new Date(data.date).toLocaleDateString("tr-TR"):
+   "GitHub bağlantısı kontrol ediliyor.";
+
+  const link=document.createElement("a");
+  link.className="download";
+  link.textContent=data?"↓ Son Sürümü İndir":"Release sayfasını aç";
+  link.href=data?data.url:
+   "https://github.com/"+app.owner+"/"+app.repo+"/releases/latest";
+  link.target="_blank";
+  link.rel="noopener";
+
+  card.append(top,version,status,link);
+  container.append(card);
+ });
+}
+
+async function loadApps(){
+ const button=document.getElementById("refresh");
+ button.disabled=true;
+ button.textContent="Kontrol ediliyor...";
+ releases=[];
+
+ try{
+  const results=await Promise.all(applications.map(async app=>{
+   const endpoint=
+    "https://api.github.com/repos/"+
+    encodeURIComponent(app.owner)+"/"+
+    encodeURIComponent(app.repo)+"/releases/latest";
+
+   const response=await fetch(endpoint,{cache:"no-store"});
+   if(!response.ok)throw new Error("Release bulunamadı");
+
+   const release=await response.json();
+
+   if(release.draft||release.prerelease)
+    throw new Error("Yayın uygun değil");
+
+   const apk=release.assets.find(asset=>
+    asset.name.toLowerCase().endsWith(".apk")
+   );
+
+   return {
+    repo:app.repo,
+    tag:release.tag_name,
+    date:release.published_at,
+    url:apk?apk.browser_download_url:release.html_url
+   };
+  }));
+
+  releases=results;
+  renderApps();
+
+ }catch(error){
+  console.error("Apps Store:",error);
+  renderApps();
+ }finally{
+  button.disabled=false;
+  button.textContent="↻ Yenile";
+ }
+}
+
+renderApps();
+loadApps();
+
+</script>
+</body>
+</html>

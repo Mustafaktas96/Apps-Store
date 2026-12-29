@@ -3,478 +3,817 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d1b">
-<meta name="description" content="Apps Store - Liquid Glass Android uygulama mağazası">
-<title>Apps Store | Liquid Glass</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f5f7">
+<title>Apps Store | Android Uygulama Mağazası</title>
+<meta name="description" content="Android için seçilmiş uygulamaları keşfet, indir ve güncel sürümlerini takip et.">
 <style>
-:root{
- --bg:#070c19;
- --glass:rgba(255,255,255,.075);
- --glass2:rgba(255,255,255,.11);
- --border:rgba(255,255,255,.14);
- --blue:#48aaff;
- --text:#f5f8ff;
- --muted:#a5b5ce;
+:root {
+  color-scheme: light;
+  --bg:#f5f5f7;
+  --surface:#ffffff;
+  --surface2:#f0f0f3;
+  --text:#1d1d1f;
+  --muted:#77777e;
+  --border:rgba(0,0,0,.07);
+  --blue:#0879e8;
+  --blue2:#0066cc;
+  --shadow:0 12px 35px rgba(0,0,0,.055);
+  --nav:rgba(255,255,255,.78);
 }
-*{box-sizing:border-box}
-body{
- margin:0;
- color:var(--text);
- font-family:Arial,sans-serif;
- background:
- radial-gradient(ellipse at 15% 10%,rgba(25,116,255,.23),transparent 40%),
- radial-gradient(ellipse at 90% 45%,rgba(0,198,255,.13),transparent 40%),
- radial-gradient(ellipse at 45% 100%,rgba(82,70,255,.15),transparent 45%),
- var(--bg);
- min-height:100vh;
- background-attachment:fixed;
+html[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#101114;
+  --surface:#1b1c20;
+  --surface2:#25262b;
+  --text:#f5f5f7;
+  --muted:#a0a1a8;
+  --border:rgba(255,255,255,.08);
+  --blue:#2997ff;
+  --blue2:#1685f5;
+  --shadow:0 14px 40px rgba(0,0,0,.24);
+  --nav:rgba(22,23,27,.82);
 }
-button,input{font:inherit}
-button{cursor:pointer}
-header{
- position:sticky;
- top:0;
- z-index:10;
- background:rgba(7,12,25,.68);
- backdrop-filter:blur(24px);
- -webkit-backdrop-filter:blur(24px);
- border-bottom:1px solid var(--border);
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:background .25s,color .25s;
 }
-.nav{
- max-width:1050px;
- margin:auto;
- padding:18px 20px;
- display:flex;
- align-items:center;
- justify-content:space-between;
+button,input {font:inherit}
+button {cursor:pointer}
+a {color:inherit;text-decoration:none}
+.container {width:min(1120px,calc(100% - 38px));margin:auto}
+header {
+  position:sticky;top:0;z-index:20;
+  background:var(--nav);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
 }
-.logo{
- font-size:26px;
- font-weight:800;
- letter-spacing:-1px;
+.nav {
+  min-height:68px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
 }
-.logo span{color:var(--blue)}
-.nav-tag{
- font-size:12px;
- color:#b8c9df;
- background:var(--glass);
- border:1px solid var(--border);
- padding:8px 13px;
- border-radius:30px;
+.brand {display:flex;align-items:center;gap:10px;font-size:20px;font-weight:750;letter-spacing:-.8px}
+.brand-icon {
+  width:37px;height:37px;border-radius:12px;
+  display:grid;place-items:center;color:white;
+  background:linear-gradient(145deg,#4aa5ff,#0864d9);
+  box-shadow:0 5px 14px rgba(0,112,230,.25);
 }
-main{
- max-width:1050px;
- margin:auto;
- padding:25px 17px 50px;
+.brand-icon svg {width:22px;height:22px}
+.nav-right {display:flex;align-items:center;gap:10px}
+.nav-link {font-size:13px;color:var(--muted);font-weight:600;margin-right:10px}
+.icon-btn {
+  width:40px;height:40px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);
+  border-radius:50%;display:grid;place-items:center;
 }
-.glass{
- background:var(--glass);
- border:1px solid var(--border);
- backdrop-filter:blur(22px);
- -webkit-backdrop-filter:blur(22px);
- box-shadow:0 12px 40px rgba(0,0,0,.18),
- inset 0 1px 0 rgba(255,255,255,.08);
+.icon-btn svg {width:19px;height:19px}
+.hero {padding:65px 0 32px}
+.hero-inner {
+  position:relative;overflow:hidden;
+  border-radius:30px;padding:48px;
+  background:linear-gradient(125deg,#e8f3ff,#f7faff 55%,#e9edff);
+  color:#14253b;
+  border:1px solid rgba(20,80,150,.06);
 }
-.hero{
- position:relative;
- overflow:hidden;
- padding:32px 25px;
- border-radius:28px;
+html[data-theme="dark"] .hero-inner {
+  background:linear-gradient(125deg,#142d49,#192235 55%,#25213d);
+  color:#f4f7ff;
 }
-.hero:before{
- content:"";
- position:absolute;
- width:220px;height:220px;
- right:-60px;top:-100px;
- border-radius:50%;
- background:rgba(45,158,255,.35);
- filter:blur(65px);
+.hero-inner:after {
+  content:"";position:absolute;width:310px;height:310px;
+  right:-85px;top:-110px;border-radius:50%;
+  background:radial-gradient(circle,rgba(69,157,255,.24),transparent 68%);
 }
-.hero-label{
- display:inline-block;
- padding:8px 13px;
- border-radius:30px;
- background:rgba(60,157,255,.13);
- border:1px solid rgba(87,174,255,.3);
- color:#8acaff;
- font-size:12px;
- position:relative;
+.hero-content {position:relative;z-index:1;max-width:650px}
+.eyebrow {
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11px;font-weight:750;letter-spacing:1.4px;
+  color:var(--blue);text-transform:uppercase;
 }
-.hero h1{
- font-size:clamp(29px,5vw,44px);
- line-height:1.15;
- margin:19px 0 12px;
- position:relative;
+.hero h1 {
+  font-size:clamp(34px,5vw,54px);line-height:1.08;
+  letter-spacing:-2.5px;margin:17px 0 14px;
 }
-.hero h1 span{
- background:linear-gradient(90deg,#55b7ff,#a1d8ff);
- -webkit-background-clip:text;
- background-clip:text;
- color:transparent;
+.hero p {font-size:16px;line-height:1.7;max-width:520px;opacity:.72;margin:0}
+.hero-actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.primary-btn,.secondary-btn {
+  border:0;border-radius:25px;padding:12px 20px;
+  font-weight:650;font-size:13px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
 }
-.hero p{
- color:var(--muted);
- max-width:570px;
- line-height:1.65;
- position:relative;
+.primary-btn {background:#0879e8;color:white}
+.primary-btn:hover {background:#0066cc}
+.secondary-btn {background:rgba(255,255,255,.7);color:#17436d}
+html[data-theme="dark"] .secondary-btn {background:rgba(255,255,255,.1);color:#fff}
+.section {padding:27px 0}
+.section-head {
+  display:flex;justify-content:space-between;align-items:end;
+  gap:15px;margin-bottom:18px;
 }
-.search{
- display:flex;
- align-items:center;
- gap:12px;
- padding:14px 17px;
- margin-top:23px;
- border-radius:16px;
- background:rgba(0,0,0,.2);
- border:1px solid var(--border);
- position:relative;
+.section-title {font-size:25px;letter-spacing:-.8px;margin:0;font-weight:750}
+.section-sub {font-size:13px;color:var(--muted);margin:6px 0 0}
+.search-wrap {
+  display:flex;align-items:center;gap:10px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:0 15px;height:49px;
+  box-shadow:var(--shadow);width:min(340px,100%);
 }
-.search input{
- width:100%;
- background:transparent;
- border:0;
- outline:0;
- color:white;
- font-size:15px;
+.search-wrap svg {width:19px;height:19px;color:var(--muted);flex-shrink:0}
+.search-wrap input {
+  width:100%;border:0;outline:0;background:transparent;
+  color:var(--text);font-size:14px;
 }
-.search input::placeholder{color:#9aabc3}
-.section{
- margin-top:29px;
+.categories {display:flex;gap:9px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.categories::-webkit-scrollbar {display:none}
+.category {
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--muted);padding:9px 17px;border-radius:22px;
+  white-space:nowrap;font-size:12px;font-weight:650;
 }
-.section-head{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- margin-bottom:15px;
+.category.active {background:var(--text);color:var(--bg);border-color:var(--text)}
+.featured {
+  display:grid;grid-template-columns:1fr auto;gap:20px;
+  align-items:center;background:var(--surface);
+  border:1px solid var(--border);border-radius:23px;
+  padding:24px;box-shadow:var(--shadow);
 }
-.section-head h2{
- font-size:21px;
- margin:0;
+.featured-main {display:flex;align-items:center;gap:18px;min-width:0}
+.app-icon {
+  width:68px;height:68px;flex-shrink:0;
+  display:grid;place-items:center;border-radius:19px;
+  background:linear-gradient(145deg,#dceeff,#b9dcff);
+  color:#0879e8;
 }
-.small{
- font-size:12px;
- color:var(--muted);
+.app-icon svg {width:34px;height:34px}
+.app-name {font-size:19px;font-weight:750;letter-spacing:-.5px}
+.app-desc {font-size:13px;color:var(--muted);margin-top:5px;line-height:1.5}
+.app-meta {display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.pill {
+  display:inline-flex;align-items:center;
+  padding:5px 9px;border-radius:8px;
+  background:var(--surface2);color:var(--muted);
+  font-size:10px;font-weight:700;
 }
-.categories{
- display:flex;
- gap:10px;
- overflow-x:auto;
- padding-bottom:5px;
+.pill.blue {background:rgba(8,121,232,.1);color:var(--blue)}
+.featured-actions {display:flex;align-items:center;gap:9px}
+.download-btn {
+  background:var(--blue);color:white;border:0;
+  padding:11px 18px;border-radius:22px;
+  font-size:12px;font-weight:700;white-space:nowrap;
 }
-.cat{
- flex-shrink:0;
- color:#d4e1f3;
- background:var(--glass);
- border:1px solid var(--border);
- border-radius:30px;
- padding:10px 17px;
+.download-btn:hover {background:var(--blue2)}
+.detail-btn {
+  background:var(--surface2);border:0;color:var(--text);
+  width:38px;height:38px;border-radius:50%;
+  display:grid;place-items:center;
 }
-.cat.active{
- background:rgba(43,145,255,.24);
- border-color:rgba(79,171,255,.55);
- color:white;
- box-shadow:0 0 17px rgba(36,139,255,.15);
+.detail-btn svg {width:17px;height:17px}
+.apps-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.app-card {
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:19px;box-shadow:var(--shadow);
+  transition:transform .2s,border-color .2s;
 }
-.apps{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
- gap:15px;
+.app-card:hover {transform:translateY(-3px);border-color:rgba(8,121,232,.3)}
+.card-top {display:flex;align-items:center;gap:13px}
+.card-icon {
+  width:53px;height:53px;border-radius:16px;
+  display:grid;place-items:center;background:var(--surface2);
+  color:var(--blue);flex-shrink:0;
 }
-.app{
- border-radius:23px;
- padding:19px;
- position:relative;
- overflow:hidden;
- transition:transform .2s,border-color .2s;
+.card-icon svg {width:27px;height:27px}
+.card-name {font-size:15px;font-weight:750}
+.card-category {font-size:11px;color:var(--muted);margin-top:4px}
+.card-desc {
+  color:var(--muted);font-size:12px;line-height:1.6;
+  margin:15px 0;min-height:38px;
 }
-.app:hover{
- transform:translateY(-3px);
- border-color:rgba(89,178,255,.5);
+.card-bottom {display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-version {font-size:11px;color:var(--muted)}
+.card-open {
+  border:0;background:var(--surface2);color:var(--blue);
+  border-radius:18px;padding:8px 13px;font-size:11px;font-weight:700;
 }
-.app-top{
- display:flex;
- align-items:center;
- gap:14px;
+.empty {
+  grid-column:1/-1;text-align:center;padding:40px 15px;
+  color:var(--muted);background:var(--surface);
+  border:1px solid var(--border);border-radius:18px;
 }
-.app-icon{
- width:62px;
- height:62px;
- flex-shrink:0;
- display:grid;
- place-items:center;
- font-size:30px;
- border-radius:19px;
- background:linear-gradient(145deg,rgba(61,156,255,.32),rgba(36,67,130,.28));
- border:1px solid rgba(255,255,255,.15);
- box-shadow:inset 0 1px 8px rgba(255,255,255,.1);
+.info-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.info-card {
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:20px;
 }
-.app-info{min-width:0}
-.app-info h3{
- font-size:19px;
- margin:0 0 7px;
+.info-icon {
+  width:40px;height:40px;border-radius:13px;
+  background:rgba(8,121,232,.1);color:var(--blue);
+  display:grid;place-items:center;margin-bottom:14px;
 }
-.app-info p{
- color:var(--muted);
- font-size:13px;
- line-height:1.5;
- margin:0;
+.info-icon svg {width:20px;height:20px}
+.info-card h3 {font-size:14px;margin:0 0 7px}
+.info-card p {font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+.update-bar {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:15px 17px;border-radius:16px;
+  background:var(--surface2);margin-top:25px;
 }
-.version{
- color:#78c5ff;
- font-weight:bold;
- font-size:14px;
- margin-top:19px;
+.update-status {font-size:12px;color:var(--muted);line-height:1.5}
+.update-status strong {color:var(--text)}
+.small-btn {
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--text);border-radius:18px;padding:9px 14px;
+  font-size:11px;font-weight:700;white-space:nowrap;
 }
-.status{
- color:var(--muted);
- font-size:12px;
- margin-top:9px;
+footer {border-top:1px solid var(--border);margin-top:45px;padding:27px 0 35px}
+.footer-inner {display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+.footer-copy {font-size:11px;color:var(--muted);line-height:1.7}
+.footer-links {display:flex;gap:17px;font-size:11px;color:var(--muted)}
+/* Uygulama detay penceresi */
+.modal-backdrop {
+  position:fixed;inset:0;z-index:50;
+  background:rgba(0,0,0,.48);backdrop-filter:blur(7px);
+  display:none;align-items:center;justify-content:center;padding:18px;
 }
-.download{
- display:block;
- text-align:center;
- margin-top:17px;
- padding:14px;
- border-radius:14px;
- color:white;
- font-weight:bold;
- background:linear-gradient(110deg,rgba(24,133,255,.88),rgba(65,176,255,.7));
- border:1px solid rgba(255,255,255,.25);
- box-shadow:0 5px 22px rgba(27,125,255,.2),
- inset 0 1px 0 rgba(255,255,255,.25);
+.modal-backdrop.show {display:flex}
+.modal {
+  width:min(490px,100%);max-height:88vh;overflow:auto;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:25px;padding:25px;box-shadow:0 25px 80px rgba(0,0,0,.25);
 }
-.download:active{transform:scale(.98)}
-.refresh{
- padding:10px 15px;
- color:white;
- border-radius:13px;
- background:var(--glass2);
- border:1px solid var(--border);
+.modal-head {display:flex;justify-content:space-between;align-items:center}
+.modal-app {display:flex;align-items:center;gap:15px;margin:22px 0}
+.modal-app .app-icon {width:66px;height:66px}
+.modal h2 {font-size:21px;margin:0;letter-spacing:-.5px}
+.modal p {font-size:13px;color:var(--muted);line-height:1.7}
+.modal-info {
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0;
 }
-.refresh:disabled{opacity:.5}
-.empty{
- padding:25px;
- text-align:center;
- color:var(--muted);
- border-radius:20px;
+.modal-info div {background:var(--surface2);padding:12px;border-radius:12px}
+.modal-info small {display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.modal-info strong {font-size:12px;overflow-wrap:anywhere}
+.modal-actions {display:flex;gap:9px;margin-top:20px}
+.modal-actions button {flex:1}
+.loading {color:var(--muted);font-size:12px}
+@media(max-width:760px) {
+  .hero {padding-top:32px}
+  .hero-inner {padding:32px 25px;border-radius:23px}
+  .apps-grid {grid-template-columns:repeat(2,1fr)}
+  .featured {grid-template-columns:1fr}
+  .featured-actions {justify-content:flex-start}
+  .info-grid {grid-template-columns:1fr}
+  .section-head {align-items:flex-start;flex-direction:column}
+  .search-wrap {width:100%}
 }
-footer{
- border-top:1px solid var(--border);
- text-align:center;
- padding:30px 15px;
- color:var(--muted);
- font-size:13px;
- line-height:1.8;
-}
-@media(max-width:500px){
- main{padding:18px 13px 35px}
- .hero{padding:25px 19px}
- .app{padding:17px}
+@media(max-width:460px) {
+  .container {width:calc(100% - 28px)}
+  .nav-link {display:none}
+  .brand {font-size:18px}
+  .hero h1 {font-size:37px}
+  .apps-grid {grid-template-columns:1fr}
+  .app-card {padding:16px}
+  .featured-main {align-items:flex-start}
+  .featured-actions {width:100%}
+  .featured-actions .download-btn {flex:1}
 }
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="nav">
-  <div class="logo">Apps <span>Store.</span></div>
-  <div class="nav-tag">✦ Liquid Glass</div>
- </div>
+  <div class="container nav">
+    <a class="brand" href="#">
+      <span class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="8" height="8" rx="2"/>
+          <rect x="13" y="3" width="8" height="8" rx="2"/>
+          <rect x="3" y="13" width="8" height="8" rx="2"/>
+          <rect x="13" y="13" width="8" height="8" rx="2"/>
+        </svg>
+      </span>
+      Apps Store
+    </a>
+    <div class="nav-right">
+      <a class="nav-link" href="#uygulamalar">Uygulamalar</a>
+      <a class="nav-link" href="#hakkinda">Hakkında</a>
+      <button class="icon-btn" id="themeToggle" aria-label="Temayı değiştir" title="Temayı değiştir">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+        </svg>
+      </button>
+    </div>
+  </div>
 </header>
 
 <main>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <span class="eyebrow">✦ ANDROID UYGULAMA MAĞAZASI</span>
+          <h1>Yeni uygulamalar.<br>Yeni keşifler.</h1>
+          <p>Android dünyasından seçilmiş uygulamaları keşfet. İhtiyacın olan araçları kolayca bul ve güncel sürümlerine ulaş.</p>
+          <div class="hero-actions">
+            <a href="#uygulamalar" class="primary-btn">Uygulamaları keşfet →</a>
+            <a href="#hakkinda" class="secondary-btn">Daha fazla bilgi</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section class="hero glass">
- <div class="hero-label">✦ Yeni nesil uygulama mağazası</div>
- <h1>Uygulamalarını<br><span>keşfet ve indir.</span></h1>
- <p>Android uygulamalarına tek noktadan ulaş.
- Yeni sürümleri keşfet ve uygulamalarını güncel tut.</p>
+  <section class="section" id="uygulamalar">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Uygulama mağazası</h2>
+          <p class="section-sub">Senin için seçilmiş Android uygulamaları.</p>
+        </div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Uygulama ara..." autocomplete="off">
+        </div>
+      </div>
 
- <div class="search">
-  <span>⌕</span>
-  <input id="search" type="search"
-   placeholder="Mağazada uygulama ara..."
-   oninput="renderApps()">
- </div>
-</section>
+      <div class="categories" id="categories">
+        <button class="category active" data-category="Tümü">Tümü</button>
+        <button class="category" data-category="Araçlar">Araçlar</button>
+        <button class="category" data-category="Güvenlik">Güvenlik</button>
+        <button class="category" data-category="Diğer">Diğer</button>
+      </div>
 
-<section class="section">
- <div class="section-head">
-  <h2>Kategoriler</h2>
- </div>
- <div class="categories">
-  <button class="cat active" onclick="setCategory('Tümü',this)">Tümü</button>
-  <button class="cat" onclick="setCategory('Araçlar',this)">Araçlar</button>
-  <button class="cat" onclick="setCategory('Güvenlik',this)">Güvenlik</button>
-  <button class="cat" onclick="setCategory('Diğer',this)">Diğer</button>
- </div>
-</section>
+      <div class="section-head" style="margin-top:15px">
+        <div>
+          <h2 class="section-title" style="font-size:19px">Öne çıkan uygulama</h2>
+          <p class="section-sub">Mağazanın seçili uygulaması</p>
+        </div>
+      </div>
 
-<section class="section">
- <div class="section-head">
-  <div>
-   <h2>Uygulamalar</h2>
-   <div class="small">Senin seçtiğin Android uygulamaları</div>
-  </div>
-  <button class="refresh" id="refresh" onclick="loadApps()">↻ Yenile</button>
- </div>
+      <div class="featured" id="featuredApp">
+        <div class="featured-main">
+          <div class="app-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M5 9a10 10 0 0 1 14 0M8 12a6 6 0 0 1 8 0m-5 4a2 2 0 0 1 2 0"/>
+              <circle cx="12" cy="19" r="1" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <div class="app-name">WiFi Device</div>
+            <div class="app-desc">Ağ kontrol ve analiz uygulaması. Bağlı cihazları keşfet.</div>
+            <div class="app-meta">
+              <span class="pill blue" id="featuredVersion">Sürüm kontrol ediliyor...</span>
+              <span class="pill">Android</span>
+              <span class="pill" id="featuredCategory">Araçlar</span>
+            </div>
+          </div>
+        </div>
+        <div class="featured-actions">
+          <button class="download-btn" id="featuredDownload">İndir</button>
+          <button class="detail-btn" id="featuredDetail" aria-label="Uygulama detayları">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
 
- <div class="apps" id="apps">
-  <div class="empty glass">Uygulamalar yükleniyor...</div>
- </div>
-</section>
+      <div class="section-head" style="margin-top:35px">
+        <div>
+          <h2 class="section-title" style="font-size:19px">Tüm uygulamalar</h2>
+          <p class="section-sub" id="appCount">Uygulamalar yükleniyor...</p>
+        </div>
+      </div>
+      <div class="apps-grid" id="appsGrid">
+        <div class="empty"><span class="loading">Uygulamalar yükleniyor...</span></div>
+      </div>
 
+      <div class="update-bar">
+        <div class="update-status">
+          <strong>Sürüm kontrolü</strong><br>
+          <span id="lastCheck">GitHub üzerinden sürümler kontrol ediliyor...</span>
+        </div>
+        <button class="small-btn" id="refreshButton">↻ Yenile</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="hakkinda">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Apps Store hakkında</h2>
+          <p class="section-sub">Uygulamalarını keşfetmenin kolay yolu.</p>
+        </div>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3v12m-5-5 5 5 5-5M5 19h14"/>
+            </svg>
+          </div>
+          <h3>Kolay indirme</h3>
+          <p>Uygulamalara ait APK dosyalarına doğrudan ulaşabilirsin.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 7v5h-5M4 17v-5h5"/>
+              <path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/>
+            </svg>
+          </div>
+          <h3>Güncel sürümler</h3>
+          <p>GitHub Releases üzerinden yayınlanan yeni sürümler otomatik olarak kontrol edilir.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <h3>Şeffaf kaynak</h3>
+          <p>İndirme bağlantıları ilgili uygulamanın GitHub deposundaki yayınlardan sağlanır.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
- <strong>Apps Store</strong><br>
- Liquid Glass Experience<br>
- © 2026 Apps Store · Android uygulama platformu
+  <div class="container footer-inner">
+    <div class="footer-copy">
+      <strong style="color:var(--text)">Apps Store</strong><br>
+      Android uygulama keşif platformu.<br>
+      © <span id="year"></span> Apps Store
+    </div>
+    <div class="footer-links">
+      <a href="#uygulamalar">Uygulamalar</a>
+      <a href="https://github.com/Mustafaktas96/Apps-Store" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
 </footer>
 
+<!-- Uygulama detay penceresi -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <span class="eyebrow">UYGULAMA DETAYLARI</span>
+      <button class="icon-btn" id="closeModal" aria-label="Kapat">✕</button>
+    </div>
+    <div class="modal-app">
+      <div class="app-icon" id="modalIcon"></div>
+      <div>
+        <h2 id="modalTitle">Uygulama</h2>
+        <div class="app-meta">
+          <span class="pill blue" id="modalVersion">Sürüm</span>
+          <span class="pill" id="modalCategory">Kategori</span>
+        </div>
+      </div>
+    </div>
+    <p id="modalDescription"></p>
+    <div class="modal-info">
+      <div><small>Güncel sürüm</small><strong id="modalVersionInfo">-</strong></div>
+      <div><small>Son yayın tarihi</small><strong id="modalDate">-</strong></div>
+      <div><small>Platform</small><strong>Android</strong></div>
+      <div><small>İndirme dosyası</small><strong id="modalFile">APK</strong></div>
+    </div>
+    <p id="modalReleaseNotes"></p>
+    <div class="modal-actions">
+      <button class="primary-btn" id="modalDownload">APK İndir</button>
+      <button class="secondary-btn" id="modalGithub">GitHub</button>
+    </div>
+  </div>
+</div>
+
 <script>
+/*
+  APPS STORE UYGULAMA LİSTESİ
 
-// MAĞAZAYA EKLENEN UYGULAMALAR
-// Yeni uygulamalar için bu listeye kayıt ekle.
+  Yeni uygulama eklemek için aşağıdaki diziye yeni bir nesne ekle.
+  owner: GitHub kullanıcı adı
+  repo: GitHub depo adı
+  category: Araçlar / Güvenlik / Diğer
 
-const applications=[
- {
-  name:"Wi-Fi Device Ağ Kontrol Uygulaması",
-  description:"Ağ kontrol ve bağlı cihaz tarama uygulaması.",
-  icon:"📶",
-  category:"Araçlar",
-  owner:"Mustafaktas96",
-  repo:"WiFiDeviceScanner"
- }
+  Her uygulamanın sürümü kendi GitHub Releases alanından okunur.
+*/
+const applications = [
+  {
+    id: "wifi-device",
+    name: "WiFi Device",
+    description: "Wi-Fi ağındaki cihazları keşfetmek ve ağını kontrol etmek için yardımcı uygulama.",
+    category: "Araçlar",
+    owner: "Mustafaktas96",
+    repo: "WiFiDeviceScanner",
+    fallbackVersion: "V26",
+    fallbackDownload: "https://github.com/Mustafaktas96/WiFiDeviceScanner/releases/download/V26/Ag.kontrolll.V26.apk",
+    icon: "wifi",
+    featured: true
+  }
+
+  /*
+  YENİ UYGULAMA EKLEME ÖRNEĞİ:
+
+  ,
+  {
+    id: "yeni-uygulama",
+    name: "Yeni Uygulama",
+    description: "Uygulamanın kısa açıklaması.",
+    category: "Diğer",
+    owner: "Mustafaktas96",
+    repo: "GitHubDepoAdi",
+    fallbackVersion: "V1",
+    fallbackDownload: "",
+    icon: "app",
+    featured: false
+  }
+  */
 ];
 
-let releases=[];
-let selectedCategory="Tümü";
+const releaseCache = {};
+let selectedCategory = "Tümü";
+let activeModalApp = null;
 
-function setCategory(category,button){
- selectedCategory=category;
- document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
- button.classList.add("active");
- renderApps();
+const icons = {
+  wifi: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 9a10 10 0 0 1 14 0M8 12a6 6 0 0 1 8 0m-5 4a2 2 0 0 1 2 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg>`,
+  shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg>`,
+  app: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>`
+};
+
+function iconFor(app) {
+  return icons[app.icon] || icons.app;
 }
 
-function renderApps(){
- const query=document.getElementById("search").value.toLowerCase();
- const container=document.getElementById("apps");
-
- const filtered=applications.filter(app=>
-  (selectedCategory==="Tümü"||app.category===selectedCategory)&&
-  (app.name.toLowerCase().includes(query)||
-   app.description.toLowerCase().includes(query))
- );
-
- container.innerHTML="";
-
- if(!filtered.length){
-  container.innerHTML='<div class="empty glass">Uygulama bulunamadı.</div>';
-  return;
- }
-
- filtered.forEach(app=>{
-  const data=releases.find(x=>x.repo===app.repo);
-  const card=document.createElement("article");
-  card.className="app glass";
-
-  const top=document.createElement("div");
-  top.className="app-top";
-
-  const icon=document.createElement("div");
-  icon.className="app-icon";
-  icon.textContent=app.icon;
-
-  const info=document.createElement("div");
-  info.className="app-info";
-
-  const name=document.createElement("h3");
-  name.textContent=app.name;
-
-  const desc=document.createElement("p");
-  desc.textContent=app.description;
-
-  info.append(name,desc);
-  top.append(icon,info);
-
-  const version=document.createElement("div");
-  version.className="version";
-  version.textContent=data?
-   "En son sürüm: "+data.tag:"Sürüm bilgisi yükleniyor...";
-
-  const status=document.createElement("div");
-  status.className="status";
-  status.textContent=data?
-   "Yayın tarihi: "+new Date(data.date).toLocaleDateString("tr-TR"):
-   "GitHub bağlantısı kontrol ediliyor.";
-
-  const link=document.createElement("a");
-  link.className="download";
-  link.textContent=data?"↓ Son Sürümü İndir":"Release sayfasını aç";
-  link.href=data?data.url:
-   "https://github.com/"+app.owner+"/"+app.repo+"/releases/latest";
-  link.target="_blank";
-  link.rel="noopener";
-
-  card.append(top,version,status,link);
-  container.append(card);
- });
+function getReleaseApi(app) {
+  return `https://api.github.com/repos/${encodeURIComponent(app.owner)}/${encodeURIComponent(app.repo)}/releases/latest`;
 }
 
-async function loadApps(){
- const button=document.getElementById("refresh");
- button.disabled=true;
- button.textContent="Kontrol ediliyor...";
- releases=[];
+async function loadRelease(app) {
+  try {
+    const response = await fetch(getReleaseApi(app), {
+      headers: { "Accept": "application/vnd.github+json" },
+      cache: "no-store"
+    });
 
- try{
-  const results=await Promise.all(applications.map(async app=>{
-   const endpoint=
-    "https://api.github.com/repos/"+
-    encodeURIComponent(app.owner)+"/"+
-    encodeURIComponent(app.repo)+"/releases/latest";
+    if (!response.ok) throw new Error("GitHub API yanıtı: " + response.status);
 
-   const response=await fetch(endpoint,{cache:"no-store"});
-   if(!response.ok)throw new Error("Release bulunamadı");
+    const release = await response.json();
+    const assets = Array.isArray(release.assets) ? release.assets : [];
+    const apk = assets.find(asset => asset.name.toLowerCase().endsWith(".apk"));
 
-   const release=await response.json();
+    const result = {
+      version: release.tag_name || app.fallbackVersion || "Bilinmiyor",
+      date: release.published_at || release.created_at || "",
+      notes: release.body || "Bu sürüm için açıklama eklenmemiş.",
+      download: apk ? apk.browser_download_url : "",
+      releaseUrl: release.html_url || `https://github.com/${app.owner}/${app.repo}/releases`,
+      fileName: apk ? apk.name : "APK dosyası bulunamadı",
+      error: false
+    };
 
-   if(release.draft||release.prerelease)
-    throw new Error("Yayın uygun değil");
+    releaseCache[app.id] = result;
+    return result;
+  } catch (error) {
+    console.warn(app.name + " sürüm bilgisi alınamadı:", error);
+    const result = {
+      version: app.fallbackVersion || "Bilinmiyor",
+      date: "",
+      notes: "GitHub sürüm bilgisi şu anda alınamadı. GitHub Release sayfasını kontrol edebilirsin.",
+      download: app.fallbackDownload || "",
+      releaseUrl: `https://github.com/${app.owner}/${app.repo}/releases`,
+      fileName: app.fallbackDownload ? "APK" : "Dosya bulunamadı",
+      error: true
+    };
+    releaseCache[app.id] = result;
+    return result;
+  }
+}
 
-   const apk=release.assets.find(asset=>
-    asset.name.toLowerCase().endsWith(".apk")
-   );
+function currentRelease(app) {
+  return releaseCache[app.id] || {
+    version: app.fallbackVersion || "Kontrol ediliyor",
+    date: "",
+    notes: "",
+    download: app.fallbackDownload || "",
+    releaseUrl: `https://github.com/${app.owner}/${app.repo}/releases`,
+    fileName: "APK",
+    error: false
+  };
+}
 
-   return {
-    repo:app.repo,
-    tag:release.tag_name,
-    date:release.published_at,
-    url:apk?apk.browser_download_url:release.html_url
-   };
-  }));
+function formatDate(dateString) {
+  if (!dateString) return "Belirtilmedi";
+  const date = new Date(dateString);
+  if (Number.isNaN(date.getTime())) return "Belirtilmedi";
+  return date.toLocaleDateString("tr-TR", {
+    day: "2-digit", month: "long", year: "numeric"
+  });
+}
 
-  releases=results;
+function renderFeatured() {
+  const app = applications.find(item => item.featured) || applications[0];
+  if (!app) return;
+
+  const release = currentRelease(app);
+  document.getElementById("featuredVersion").textContent =
+    release.version + (release.error ? " · Son kayıt" : "");
+  document.getElementById("featuredDownload").onclick = () => downloadApp(app);
+  document.getElementById("featuredDetail").onclick = () => openDetails(app);
+}
+
+function renderApps() {
+  const grid = document.getElementById("appsGrid");
+  const search = document.getElementById("searchInput").value.trim().toLocaleLowerCase("tr");
+
+  const filtered = applications.filter(app => {
+    const categoryMatch = selectedCategory === "Tümü" || app.category === selectedCategory;
+    const searchMatch = (
+      app.name + " " + app.description + " " + app.category
+    ).toLocaleLowerCase("tr").includes(search);
+    return categoryMatch && searchMatch;
+  });
+
+  document.getElementById("appCount").textContent =
+    `${filtered.length} uygulama listeleniyor`;
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty">Aradığın kriterlere uygun uygulama bulunamadı.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(app => {
+    const release = currentRelease(app);
+    return `
+      <article class="app-card">
+        <div class="card-top">
+          <div class="card-icon">${iconFor(app)}</div>
+          <div>
+            <div class="card-name">${escapeHTML(app.name)}</div>
+            <div class="card-category">${escapeHTML(app.category)} · Android</div>
+          </div>
+        </div>
+        <div class="card-desc">${escapeHTML(app.description)}</div>
+        <div class="card-bottom">
+          <span class="card-version">${escapeHTML(release.version)}</span>
+          <button class="card-open" data-open="${escapeHTML(app.id)}">Detaylar →</button>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  grid.querySelectorAll("[data-open]").forEach(button => {
+    button.addEventListener("click", () => {
+      const app = applications.find(item => item.id === button.dataset.open);
+      if (app) openDetails(app);
+    });
+  });
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function downloadApp(app) {
+  const release = currentRelease(app);
+  const target = release.download || release.releaseUrl;
+
+  if (target) {
+    window.open(target, "_blank", "noopener,noreferrer");
+  } else {
+    alert("Bu uygulama için henüz APK indirme bağlantısı bulunamadı.");
+  }
+}
+
+function openDetails(app) {
+  activeModalApp = app;
+  const release = currentRelease(app);
+
+  document.getElementById("modalIcon").innerHTML = iconFor(app);
+  document.getElementById("modalTitle").textContent = app.name;
+  document.getElementById("modalVersion").textContent = release.version;
+  document.getElementById("modalCategory").textContent = app.category;
+  document.getElementById("modalDescription").textContent = app.description;
+  document.getElementById("modalVersionInfo").textContent = release.version;
+  document.getElementById("modalDate").textContent = formatDate(release.date);
+  document.getElementById("modalFile").textContent = release.fileName;
+  document.getElementById("modalReleaseNotes").textContent = release.notes;
+
+  document.getElementById("modalBackdrop").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function closeDetails() {
+  document.getElementById("modalBackdrop").classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("closeModal").addEventListener("click", closeDetails);
+document.getElementById("modalBackdrop").addEventListener("click", event => {
+  if (event.target.id === "modalBackdrop") closeDetails();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeDetails();
+});
+document.getElementById("modalDownload").addEventListener("click", () => {
+  if (activeModalApp) downloadApp(activeModalApp);
+});
+document.getElementById("modalGithub").addEventListener("click", () => {
+  if (activeModalApp) {
+    window.open(
+      `https://github.com/${activeModalApp.owner}/${activeModalApp.repo}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  }
+});
+
+document.getElementById("searchInput").addEventListener("input", renderApps);
+
+document.querySelectorAll(".category").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".category").forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    selectedCategory = button.dataset.category;
+    renderApps();
+  });
+});
+
+async function refreshAll() {
+  const refreshButton = document.getElementById("refreshButton");
+  const lastCheck = document.getElementById("lastCheck");
+
+  refreshButton.disabled = true;
+  refreshButton.textContent = "Kontrol ediliyor...";
+  lastCheck.textContent = "GitHub Releases kontrol ediliyor...";
+
+  await Promise.all(applications.map(loadRelease));
+
   renderApps();
+  renderFeatured();
 
- }catch(error){
-  console.error("Apps Store:",error);
-  renderApps();
- }finally{
-  button.disabled=false;
-  button.textContent="↻ Yenile";
- }
+  const now = new Date().toLocaleTimeString("tr-TR", {
+    hour: "2-digit", minute: "2-digit"
+  });
+
+  const hasErrors = applications.some(app => currentRelease(app).error);
+  lastCheck.textContent = hasErrors
+    ? `Kontrol tamamlandı · Bazı sürüm bilgileri alınamadı · ${now}`
+    : `Tüm uygulamalar kontrol edildi · ${now}`;
+
+  refreshButton.disabled = false;
+  refreshButton.textContent = "↻ Yenile";
 }
 
+document.getElementById("refreshButton").addEventListener("click", refreshAll);
+
+/* Açık / koyu tema */
+const themeToggle = document.getElementById("themeToggle");
+const themeIcon = document.getElementById("themeIcon");
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeIcon.innerHTML = theme === "dark"
+    ? `<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>`
+    : `<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>`;
+  document.querySelector('meta[name="theme-color"]').content =
+    theme === "dark" ? "#101114" : "#f5f5f7";
+}
+
+function getInitialTheme() {
+  const saved = localStorage.getItem("apps-store-theme");
+  if (saved === "dark" || saved === "light") return saved;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+applyTheme(getInitialTheme());
+
+themeToggle.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("apps-store-theme", next);
+  applyTheme(next);
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* İlk açılışta uygulamaları göster ve sürümleri kontrol et */
 renderApps();
-loadApps();
-
+renderFeatured();
+refreshAll();
 </script>
 </body>
 </html>

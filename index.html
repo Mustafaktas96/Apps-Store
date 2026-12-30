@@ -48,7 +48,7 @@ footer{border-top:1px solid var(--border);padding:30px 0;margin-top:45px;color:v
 .compat-stat{padding:13px;border-radius:14px;border:1px solid var(--border);background:var(--surface2)}
 .compat-stat b{display:block;font-size:20px;color:var(--accent)}
 .compat-stat span{font-size:10px;color:var(--muted)}
-.compat-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.compat-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.compat-item{cursor:pointer;text-align:left;width:100%;color:var(--text);font:inherit;transition:transform .2s,border-color .2s}.compat-item:hover{transform:translateY(-2px);border-color:var(--accent)}.compat-empty{margin-top:14px;padding:14px;border:1px dashed var(--border);border-radius:13px;color:var(--muted);font-size:12px}
 .compat-item{border:1px solid var(--border);border-radius:13px;padding:12px;background:var(--surface2);font-size:11px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .compat-pill{font-size:10px;font-weight:800;padding:5px 8px;border-radius:20px;white-space:nowrap}
 .compat-pill.ok{background:#20b98120;color:#45d6a0}.compat-pill.no{background:#ef444420;color:#fb8585}.compat-pill.unknown{background:#eab30820;color:#e9bd52}
@@ -57,6 +57,19 @@ footer{border-top:1px solid var(--border);padding:30px 0;margin-top:45px;color:v
 .app-badge{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:800;border:1px solid var(--border);border-radius:20px;padding:5px 8px;color:var(--muted);margin-top:9px}
 @media(max-width:700px){.compat-controls{grid-template-columns:1fr 1fr}.compat-controls .compat-field:first-child{grid-column:1/-1}.compat-action{width:100%}.compat-list{grid-template-columns:1fr 1fr}.compat-panel{padding:17px}}
 @media(max-width:420px){.compat-controls{grid-template-columns:1fr}.compat-controls .compat-field:first-child{grid-column:auto}.compat-list{grid-template-columns:1fr}.compat-stats{gap:6px}.compat-stat{padding:10px}.compat-stat b{font-size:17px}}
+
+
+/* Uygulama detayında Android gereksinimleri alanı */
+.android-requirements{margin:16px 0 4px;padding:16px;border:1px solid var(--border);border-radius:17px;background:linear-gradient(135deg,rgba(58,130,246,.10),rgba(139,92,246,.08));}
+.android-requirements h3{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.android-requirements-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.android-req-cell{padding:11px;border-radius:12px;background:var(--surface2);border:1px solid var(--border)}
+.android-req-cell span{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}
+.android-req-cell strong{font-size:13px;color:var(--text)}
+.android-req-status{margin-top:11px;padding:10px 12px;border-radius:11px;font-size:12px;line-height:1.5;background:var(--surface2);border:1px solid var(--border)}
+.android-req-status.ok{border-color:#20b98166}.android-req-status.no{border-color:#ef444466}.android-req-status.unknown{border-color:#eab30866}
+.android-req-source{display:inline-block;margin-top:10px;color:var(--accent);font-size:12px;font-weight:800;text-decoration:none}
+@media(max-width:420px){.android-requirements{padding:12px}.android-requirements-grid{grid-template-columns:1fr 1fr}}
 
 </style>
 </head>
@@ -103,8 +116,10 @@ footer{border-top:1px solid var(--border);padding:30px 0;margin-top:45px;color:v
     <button class="compat-action" id="checkCompatBtn" type="button">Uyumluluğu kontrol et</button>
   </div>
   <div class="compat-result" id="compatResult" aria-live="polite"><strong>Android 11 seçili.</strong> Kontrolü başlattığında uygulama kataloğundaki minimum Android gereksinimleri karşılaştırılır.</div>
-  <div class="compat-stats" id="compatStats"></div>
-  <div class="compat-list" id="compatList"></div>
+  <div class="compat-results-wrap" id="compatResultsWrap" hidden>
+    <div class="compat-stats" id="compatStats"></div>
+    <div class="compat-list" id="compatList"></div>
+  </div>
   <p class="warning">Önemli: Bu araç, Apps Store kataloğuna girilmiş minimum Android sürüm bilgilerini karşılaştırır. Telefonunda uygulamanın kesin olarak kurulacağını garanti etmez. Play Store; cihaz modeli, işlemci mimarisi, bölge, geliştirici kısıtları ve diğer koşulları ayrıca kontrol eder. Android sürümünü burada kendin seçersin; web sitesi cihazından otomatik olarak okuyamaz.</p>
 </div>
 </section>
@@ -182,7 +197,28 @@ function openDetails(id){
  const play=playUrl(app),playButton=$("playButton");playButton.disabled=!play;playButton.querySelector("small").textContent=play?"Uygulamayı Google Play'de aç.":"Play Store bağlantısı henüz eklenmedi.";playButton.onclick=()=>{if(play)window.open(play,"_blank","noopener");};
  const apk=apkUrl(app),apkButton=$("apkButton");apkButton.disabled=!apk;apkButton.querySelector("strong").textContent=apk?"APK olarak indir":"APK henüz mevcut değil";apkButton.querySelector("small").textContent=apk?"Tanımlanmış APK dosyasını indir.":"APK indirme bağlantısı daha sonra eklenecek.";apkButton.onclick=()=>{if(apk)window.open(apk,"_blank","noopener");};
  const compatInfo=$("appCompatibilityInfo");
- compatInfo.innerHTML=app.minAndroid?`<strong>Minimum Android:</strong> Android ${escapeHTML(app.minAndroid)} ve üzeri. Bu katalog bilgisi tek başına kurulum garantisi değildir.`:`<strong>Android uyumluluğu:</strong> Minimum sürüm bilgisi henüz doğrulanmadı. Güncel cihaz uyumluluğunu Google Play uygulama sayfasından kontrol et.`;
+ const selectedAndroid=Number($("androidVersion")?.value||11);
+ const requirementKnown=Number.isFinite(Number(app.minAndroid))&&app.minAndroid!==null&&app.minAndroid!==undefined;
+ let compatibilityStatus="",compatibilityClass="unknown";
+ if(requirementKnown){
+   const minimum=Number(app.minAndroid);
+   compatibilityClass=selectedAndroid>=minimum?"ok":"no";
+   compatibilityStatus=selectedAndroid>=minimum
+     ? `Seçtiğin Android ${selectedAndroid} sürümü, katalogdaki minimum Android ${minimum} gereksinimini karşılıyor.`
+     : `Seçtiğin Android ${selectedAndroid} sürümü, katalogdaki minimum Android ${minimum} gereksiniminin altında.`;
+ }else{
+   compatibilityStatus="Bu uygulamanın minimum Android sürümü henüz Apps Store tarafından doğrulanmadı. Kesin cihaz uyumluluğu için Google Play sayfasındaki cihaz uygunluğu bilgisini kontrol et.";
+ }
+ const requirementsSource=play?`<a class="android-req-source" href="${escapeHTML(play)}" target="_blank" rel="noopener">Google Play'de sürüm gereksinimini kontrol et ↗</a>`:"";
+ compatInfo.className="android-requirements";
+ compatInfo.innerHTML=`<h3>📱 Android sürüm gereksinimleri</h3>
+   <div class="android-requirements-grid">
+     <div class="android-req-cell"><span>Minimum Android sürümü</span><strong>${requirementKnown?`Android ${escapeHTML(app.minAndroid)} ve üzeri`:"Henüz doğrulanmadı"}</strong></div>
+     <div class="android-req-cell"><span>Senin seçtiğin sürüm</span><strong>Android ${selectedAndroid}</strong></div>
+   </div>
+   <div class="android-req-status ${compatibilityClass}">${escapeHTML(compatibilityStatus)}</div>
+   ${requirementsSource}
+   <p class="warning">Not: Bu bilgi uygulamanın minimum işletim sistemi gereksinimini ifade eder. İşlemci mimarisi, cihaz modeli, ülke ve geliştirici kısıtlamaları nedeniyle yükleme uygunluğu ayrıca değişebilir.</p>`;
  const releaseInfo=$("releaseInfo");if(app.github){const release=state.releases[app.id];releaseInfo.style.display="block";releaseInfo.innerHTML=release?`<strong>GitHub sürümü:</strong> ${escapeHTML(release.version)}<br><strong>Durum:</strong> ${release.apk?"APK dosyası hazır":"APK dosyası henüz bulunamadı"}<br><strong>Yayın tarihi:</strong> ${escapeHTML(release.date||"Belirtilmemiş")}`:"<strong>Sürüm bilgisi:</strong> GitHub sürümü kontrol ediliyor...";}else releaseInfo.style.display="none";
  $("modalWarning").textContent=app.github?"GitHub üzerinden indirilen APK dosyasının kurulumunu Android güvenlik onayıyla tamamlayabilirsin.":"APK bağlantısı henüz eklenmemiştir. Şimdilik Google Play üzerinden indirebilirsin.";
  $("appModal").classList.add("show");
@@ -213,24 +249,25 @@ function runCompatibilityCheck(){
    if(filter==="unknown")return app.minAndroid===null||app.minAndroid===undefined;
    return true;
  });
- $("compatResult").innerHTML=`<strong>Android ${version} için kontrol tamamlandı.</strong><br>Bu katalogda ${known.length} uygulamanın minimum Android gereksinimi doğrulanmış; ${unknown.length} uygulamanın gereksinimi henüz doğrulanmamış durumda.`;
- $("compatStats").innerHTML=`<div class="compat-stat"><b>${compatible.length}</b><span>Gereksinimi karşılayan</span></div><div class="compat-stat"><b>${incompatible.length}</b><span>Gereksinimi karşılamayan</span></div><div class="compat-stat"><b>${unknown.length}</b><span>Bilgisi doğrulanmayan</span></div>`;
+ $("compatResult").innerHTML=`<strong>Android ${version} için kontrol tamamlandı.</strong><br>Listeden bir uygulamaya dokunarak detaylarını ve Android sürüm gereksinimini görüntüleyebilirsin.`;
+ $("compatStats").innerHTML=`<div class="compat-stat"><b>${compatible.length}</b><span>Gereksinimi karşılayan</span></div><div class="compat-stat"><b>${incompatible.length}</b><span>Gereksinimi karşılamayan</span></div><div class="compat-stat"><b>${unknown.length}</b><span>Gereksinimi doğrulanmayan</span></div>`;
  $("compatList").innerHTML=shown.map(app=>{
    let label,cls;
-   if(app.minAndroid===null||app.minAndroid===undefined){label="Doğrulanmadı";cls="unknown";}
-   else if(Number(app.minAndroid)<=version){label="Gereksinimi karşılıyor";cls="ok";}
-   else{label="Sürüm yetersiz";cls="no";}
-   return `<div class="compat-item"><span>${escapeHTML(app.name)}</span><span class="compat-pill ${cls}">${label}</span></div>`;
+   if(app.minAndroid===null||app.minAndroid===undefined){label="Bilgi bekleniyor";cls="unknown";}
+   else if(Number(app.minAndroid)<=version){label="Uyumlu";cls="ok";}
+   else{label="Uyumsuz";cls="no";}
+   return `<button type="button" class="compat-item" onclick="openDetails('${app.id}')"><span>${escapeHTML(app.name)}</span><span class="compat-pill ${cls}">${label}</span></button>`;
  }).join("");
+ $("compatResultsWrap").hidden=false;
 }
 
 function initializeTheme(){const saved=localStorage.getItem("apps-store-theme")||"dark";document.documentElement.dataset.theme=saved;$("themeBtn").textContent=saved==="dark"?"☀️":"🌙";}
 $("themeBtn").addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=next;localStorage.setItem("apps-store-theme",next);$("themeBtn").textContent=next==="dark"?"☀️":"🌙";});
 $("searchInput").addEventListener("input",event=>{state.search=event.target.value;renderApps();});
-$("year").textContent=new Date().getFullYear();initializeTheme();renderCategories();renderApps();runCompatibilityCheck();
+$("year").textContent=new Date().getFullYear();initializeTheme();renderCategories();renderApps();
 $("checkCompatBtn").addEventListener("click",runCompatibilityCheck);
-$("androidVersion").addEventListener("change",runCompatibilityCheck);
-$("compatFilter").addEventListener("change",runCompatibilityCheck);
+$("androidVersion").addEventListener("change",()=>{if(!$("compatResultsWrap").hidden)runCompatibilityCheck();if($("appModal").classList.contains("show")){const current=applications.find(a=>a.name===$("modalName").textContent);if(current)openDetails(current.id);}});
+$("compatFilter").addEventListener("change",()=>{if(!$("compatResultsWrap").hidden)runCompatibilityCheck();});
 applications.filter(app=>app.github).forEach(checkGitHubRelease);
 /* Kaydırıldıkça yumuşak giriş. Desteklenmiyorsa içerik yine görünür kalır. */
 if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));}else document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));

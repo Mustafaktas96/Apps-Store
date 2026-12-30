@@ -17,7 +17,6 @@
   --muted:#777780;
   --border:#e4e4e9;
   --accent:#2878f0;
-  --accent2:#155bc4;
   --shadow:0 12px 35px rgba(0,0,0,.055);
 }
 [data-theme="dark"] {
@@ -28,7 +27,6 @@
   --muted:#a2a3ad;
   --border:#303139;
   --accent:#65a0ff;
-  --accent2:#4388f5;
   --shadow:0 12px 35px rgba(0,0,0,.22);
 }
 * {box-sizing:border-box}
@@ -159,7 +157,7 @@ header {
   font-size:11px;font-weight:700;
 }
 .mini-btn.primary {background:var(--accent);border-color:var(--accent);color:white}
-.mini-btn:disabled {opacity:.45;cursor:not-allowed}
+.mini-btn:disabled {opacity:.4;cursor:not-allowed}
 .github-tag {
   display:inline-block;background:rgba(44,130,245,.12);
   color:var(--accent);font-size:10px;
@@ -211,7 +209,7 @@ footer {
 .download-option .option-icon {font-size:22px}
 .download-option strong {display:block;font-size:13px}
 .download-option small {display:block;color:var(--muted);font-size:11px;margin-top:4px}
-.download-option:disabled {opacity:.45;cursor:not-allowed}
+.download-option:disabled {opacity:.4;cursor:not-allowed}
 .release-info {
   background:var(--surface2);padding:12px;
   border-radius:12px;font-size:12px;color:var(--muted);
@@ -253,7 +251,7 @@ footer {
   <section class="hero">
     <span class="hero-label">✦ ANDROID UYGULAMA MERKEZİ</span>
     <h1>İhtiyacın olan uygulamalar <span>tek yerde.</span></h1>
-    <p>Uygulamaları keşfet. Google Play üzerinden veya APK olarak indir. Kendi uygulamalarımızda güncel sürümleri takip et.</p>
+    <p>Uygulamaları keşfet. Google Play üzerinden indir. Kendi uygulamalarımızda güncel sürümleri takip et.</p>
     <div class="search-wrap">
       <span>⌕</span>
       <input id="searchInput" type="search" placeholder="Uygulama ara...">
@@ -296,7 +294,7 @@ footer {
     <div class="info-icon">🛡️</div>
     <div>
       <strong>Güvenli indirme hatırlatması</strong>
-      <p>APK yüklerken geliştiriciyi ve uygulama imzasını kontrol et. Android, dış kaynaklardan indirilen APK dosyalarının kurulumunda kullanıcı onayı isteyebilir. Apps Store uygulamaları sessizce kurmaz.</p>
+      <p>APK yüklerken geliştiriciyi ve uygulama imzasını kontrol et. Android, dış kaynaklardan indirilen APK dosyalarının kurulumunda kullanıcı onayı isteyebilir.</p>
     </div>
   </div>
 </main>
@@ -326,9 +324,9 @@ footer {
       <span class="option-icon">▶</span>
       <span><strong>Google Play'den indir</strong><small>Uygulamayı Play Store'da aç.</small></span>
     </button>
-    <button class="download-option" id="apkButton">
+    <button class="download-option" id="apkButton" disabled>
       <span class="option-icon">↓</span>
-      <span><strong>APK olarak indir</strong><small id="apkDescription">APK indirme kaynağını aç.</small></span>
+      <span><strong>APK henüz mevcut değil</strong><small>APK indirme bağlantısı daha sonra eklenecek.</small></span>
     </button>
     <div class="release-info" id="releaseInfo" style="display:none"></div>
     <p class="warning" id="modalWarning">APK dosyalarını yalnızca güvendiğin kaynaklardan indir. Kurulum sırasında Android güvenlik uyarılarını dikkatlice incele.</p>
@@ -337,10 +335,11 @@ footer {
 
 <script>
 /*
-  UYGULAMA EKLEME:
-  playUrl: Google Play uygulama bağlantısı.
-  apkUrl: APK dosyasının veya güvenilir APK kaynak sayfasının bağlantısı.
-  github: Kendi uygulaman için GitHub repo bilgileri.
+ UYGULAMA EKLEME:
+ packageName: Google Play uygulama paket adı.
+ playUrl: İsteğe bağlı, doğrudan Play Store bağlantısı.
+ apkUrl: İleride kendi APK bağlantını buraya ekleyebilirsin.
+ github: Kendi uygulamaların için otomatik sürüm kontrolü.
 */
 
 const applications = [
@@ -535,24 +534,14 @@ function playUrl(app) {
     : "");
 }
 
+/* APK bağlantısı yalnızca açıkça tanımlanmışsa veya
+   GitHub Release içinde APK dosyası bulunursa etkinleşir. */
 function apkUrl(app) {
   if (app.github) {
     const release = state.releases[app.id];
-    if (release && release.apk) return release.apk;
-    return "https://github.com/" + app.github.owner + "/" + app.github.repo + "/releases/latest";
+    return release?.apk || "";
   }
-  if (app.apkUrl) return app.apkUrl;
-
-  // Bu bağlantı APK dosyasını doğrudan indirmez;
-  // uygulamanın APKMirror arama sonuçlarını açar.
-  return "https://www.apkmirror.com/?post_type=app_release&searchtype=apk&s=" +
-    encodeURIComponent(app.name);
-}
-
-function apkButtonLabel(app) {
-  if (app.github) return "APK indir";
-  if (app.apkUrl) return "APK indir";
-  return "APK kaynağı";
+  return app.apkUrl || "";
 }
 
 function renderCategories() {
@@ -593,7 +582,7 @@ function renderApps() {
       <div class="app-desc">${escapeHTML(app.description)}</div>
       <div class="card-actions">
         <button class="mini-btn" onclick="event.stopPropagation();openPlay('${app.id}')">Google Play</button>
-        <button class="mini-btn primary" onclick="event.stopPropagation();openDetails('${app.id}')">İndir</button>
+        <button class="mini-btn primary" onclick="event.stopPropagation();openDetails('${app.id}')">İncele</button>
       </div>
       ${app.github ? '<span class="github-tag">↻ Otomatik sürüm kontrolü</span>' : ''}
     </article>
@@ -626,19 +615,23 @@ function openDetails(id) {
   playButton.disabled = !play;
   playButton.querySelector("small").textContent = play
     ? "Uygulamayı Google Play'de aç."
-    : "Bu uygulama için Play Store bağlantısı eklenmedi.";
-  playButton.onclick = () => {if(play) window.open(play,"_blank","noopener");};
+    : "Play Store bağlantısı henüz eklenmedi.";
+  playButton.onclick = () => {
+    if(play) window.open(play,"_blank","noopener");
+  };
 
   const apk = apkUrl(app);
   const apkButton = $("apkButton");
   apkButton.disabled = !apk;
-  apkButton.querySelector("strong").textContent = apkButtonLabel(app);
-  apkButton.querySelector("small").textContent = app.github
-    ? "GitHub Releases üzerindeki en son APK."
-    : app.apkUrl
-      ? "Tanımlanmış APK bağlantısını aç."
-      : "APKMirror üzerinde uygulamanın APK kaynaklarını ara.";
-  apkButton.onclick = () => {if(apk) window.open(apk,"_blank","noopener");};
+  apkButton.querySelector("strong").textContent = apk
+    ? "APK olarak indir"
+    : "APK henüz mevcut değil";
+  apkButton.querySelector("small").textContent = apk
+    ? "Tanımlanmış APK dosyasını indir."
+    : "APK indirme bağlantısı daha sonra eklenecek.";
+  apkButton.onclick = () => {
+    if(apk) window.open(apk,"_blank","noopener");
+  };
 
   const releaseInfo = $("releaseInfo");
   if (app.github) {
@@ -646,7 +639,7 @@ function openDetails(id) {
     releaseInfo.style.display = "block";
     releaseInfo.innerHTML = release
       ? `<strong>GitHub sürümü:</strong> ${escapeHTML(release.version)}<br>
-         <strong>Durum:</strong> ${release.apk ? "APK dosyası hazır" : "Release sayfası mevcut, APK dosyası bulunamadı"}<br>
+         <strong>Durum:</strong> ${release.apk ? "APK dosyası hazır" : "APK dosyası henüz bulunamadı"}<br>
          <strong>Yayın tarihi:</strong> ${escapeHTML(release.date || "Belirtilmemiş")}`
       : "<strong>Sürüm bilgisi:</strong> GitHub sürümü kontrol ediliyor...";
   } else {
@@ -655,7 +648,7 @@ function openDetails(id) {
 
   $("modalWarning").textContent = app.github
     ? "GitHub üzerinden indirilen APK dosyasının kurulumunu Android güvenlik onayıyla tamamlayabilirsin."
-    : "APK kaynağından indirme yaparken uygulamanın geliştiricisini ve imzasını kontrol et. Üçüncü taraf kaynaklarda farklı veya eski sürümler bulunabilir.";
+    : "APK bağlantısı henüz eklenmemiştir. Şimdilik Google Play üzerinden indirebilirsin.";
 
   $("appModal").classList.add("show");
 }
@@ -663,12 +656,14 @@ function openDetails(id) {
 function closeModal() {
   $("appModal").classList.remove("show");
 }
+
 function modalBackdrop(event) {
   if(event.target===$("appModal")) closeModal();
 }
 
 async function checkGitHubRelease(app) {
   if (!app.github) return;
+
   const {owner,repo} = app.github;
   const api = `https://api.github.com/repos/${owner}/${repo}/releases/latest`;
 
@@ -703,15 +698,21 @@ async function checkGitHubRelease(app) {
   }
 
   updateFeaturedStatus(app);
+
+  if ($("appModal").classList.contains("show") &&
+      $("modalName").textContent===app.name) {
+    openDetails(app.id);
+  }
 }
 
 function updateFeaturedStatus(app) {
   if (!app.featured) return;
   const release = state.releases[app.id];
   if (!release) return;
+
   $("featuredStatus").textContent = release.apk
     ? "✓ Son sürüm: "+release.version+" · APK indirilebilir"
-    : "GitHub sürüm sayfası kontrol edildi · APK bağlantısını incele";
+    : "Son sürüm: "+release.version+" · APK dosyası bulunamadı";
 }
 
 function initializeTheme() {
@@ -720,6 +721,7 @@ function initializeTheme() {
   document.documentElement.dataset.theme = theme;
   $("themeBtn").textContent = theme==="dark" ? "☀" : "☾";
 }
+
 $("themeBtn").addEventListener("click",()=>{
   const next = document.documentElement.dataset.theme==="dark" ? "light" : "dark";
   document.documentElement.dataset.theme = next;

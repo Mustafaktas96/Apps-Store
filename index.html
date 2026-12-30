@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark">
+<html lang="tr" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d1b">
+<meta name="theme-color" content="#edf3ff">
 <title>Apps Store | Profesyonel Android Merkezi</title>
 <meta name="description" content="Android cihazlar için seçilmiş sistem, güvenlik, ağ ve üretkenlik uygulamaları. Android sürüm gereksinimlerini karşılaştır.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#080d1b;--surface:rgba(20,30,54,.58);--surface2:rgba(255,255,255,.075);--text:#f4f7ff;--muted:#9aa8c4;--border:rgba(177,202,255,.15);--accent:#70b7ff;--accent2:#a78bfa;--shadow:0 24px 70px rgba(0,0,0,.28)}
+:root{color-scheme:light;--bg:#edf3ff;--surface:rgba(255,255,255,.76);--surface2:rgba(255,255,255,.82);--text:#14213b;--muted:#62718e;--border:rgba(72,105,160,.19);--accent:#2878ef;--accent2:#8767e9;--shadow:0 22px 60px rgba(54,83,140,.13)}
 [data-theme="light"]{color-scheme:light;--bg:#edf3ff;--surface:rgba(255,255,255,.68);--surface2:rgba(255,255,255,.72);--text:#14213b;--muted:#62718e;--border:rgba(72,105,160,.17);--accent:#2878ef;--accent2:#8767e9;--shadow:0 22px 60px rgba(54,83,140,.13)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--bg);min-height:100vh;overflow-x:hidden;transition:background .35s,color .35s}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
 body:before,body:after{content:"";position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.22;pointer-events:none;z-index:-2;animation:orb 18s ease-in-out infinite alternate}body:before{background:#276cff;top:-170px;left:-130px}body:after{background:#8b5cf6;right:-180px;top:38%;animation-delay:-7s}
@@ -76,7 +76,7 @@ footer{border-top:1px solid var(--border);padding:30px 0;margin-top:45px;color:v
 <body>
 <header><div class="container nav">
 <a class="brand" href="#"><span class="brand-icon">A</span><span>Apps Store</span></a>
-<div class="nav-right"><span class="nav-note">Profesyonel Android Merkezi</span><button class="theme-btn" id="themeBtn" aria-label="Tema değiştir">☀️</button></div>
+<div class="nav-right"><span class="nav-note">Profesyonel Android Merkezi</span></div>
 </div></header>
 <main class="container">
 <section class="hero">
@@ -238,6 +238,13 @@ async function checkGitHubRelease(app){
 function updateFeaturedStatus(app){if(!app.featured)return;const release=state.releases[app.id];if(!release)return;$("featuredStatus").textContent=release.apk?"✓ Son sürüm: "+release.version+" · APK indirilebilir":"Son sürüm: "+release.version+" · APK dosyası bulunamadı";}
 
 function runCompatibilityCheck(){
+ const resultsWrap=$("compatResultsWrap");
+ const toggleButton=$("checkCompatBtn");
+ if(!resultsWrap.hidden){
+   resultsWrap.hidden=true;
+   toggleButton.textContent="Uyumluluğu kontrol et";
+   return;
+ }
  const version=Number($("androidVersion").value),filter=$("compatFilter").value;
  state.compatVersion=version;state.compatFilter=filter;
  const known=applications.filter(app=>Number.isFinite(Number(app.minAndroid))&&app.minAndroid!==null);
@@ -259,15 +266,14 @@ function runCompatibilityCheck(){
    return `<button type="button" class="compat-item" onclick="openDetails('${app.id}')"><span>${escapeHTML(app.name)}</span><span class="compat-pill ${cls}">${label}</span></button>`;
  }).join("");
  $("compatResultsWrap").hidden=false;
+ toggleButton.textContent="Sonuçları gizle";
 }
 
-function initializeTheme(){const saved=localStorage.getItem("apps-store-theme")||"dark";document.documentElement.dataset.theme=saved;$("themeBtn").textContent=saved==="dark"?"☀️":"🌙";}
-$("themeBtn").addEventListener("click",()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=next;localStorage.setItem("apps-store-theme",next);$("themeBtn").textContent=next==="dark"?"☀️":"🌙";});
 $("searchInput").addEventListener("input",event=>{state.search=event.target.value;renderApps();});
-$("year").textContent=new Date().getFullYear();initializeTheme();renderCategories();renderApps();
+$("year").textContent=new Date().getFullYear();renderCategories();renderApps();
 $("checkCompatBtn").addEventListener("click",runCompatibilityCheck);
-$("androidVersion").addEventListener("change",()=>{if(!$("compatResultsWrap").hidden)runCompatibilityCheck();if($("appModal").classList.contains("show")){const current=applications.find(a=>a.name===$("modalName").textContent);if(current)openDetails(current.id);}});
-$("compatFilter").addEventListener("change",()=>{if(!$("compatResultsWrap").hidden)runCompatibilityCheck();});
+$("androidVersion").addEventListener("change",()=>{if(!$("compatResultsWrap").hidden){$("compatResultsWrap").hidden=true;runCompatibilityCheck();}if($("appModal").classList.contains("show")){const current=applications.find(a=>a.name===$("modalName").textContent);if(current)openDetails(current.id);}});
+$("compatFilter").addEventListener("change",()=>{if(!$("compatResultsWrap").hidden){$("compatResultsWrap").hidden=true;runCompatibilityCheck();}});
 applications.filter(app=>app.github).forEach(checkGitHubRelease);
 /* Kaydırıldıkça yumuşak giriş. Desteklenmiyorsa içerik yine görünür kalır. */
 if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}}),{threshold:.12});document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));}else document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));

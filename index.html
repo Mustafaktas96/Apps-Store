@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#edf3ff">
 <title>Apps Store | Profesyonel Android Merkezi</title>
-<meta name="description" content="Android cihazlar için seçilmiş sistem, güvenlik, ağ ve üretkenlik uygulamaları. Android sürüm gereksinimlerini karşılaştır.">
+<meta name="description" content="Android cihazlar için seçilmiş sistem, güvenlik, ağ ve üretkenlik uygulamaları. Format sonrası gerekli Android uygulamalarını ve sistem bileşenlerini keşfet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -47,7 +47,7 @@ footer{border-top:1px solid var(--border);padding:30px 0;margin-top:45px;color:v
 <div class="hero-copy">
 <span class="hero-label"><i class="live-dot"></i> PROFESYONEL ANDROID MERKEZİ</span>
 <h1>Android deneyimini<br><span class="gradient-text">keşfet, geliştir ve yönet.</span></h1>
-<p>Telefonun için gerekli sistem, güvenlik, ağ ve günlük kullanım araçlarını keşfet. Android sürümüne göre uygulama gereksinimlerini kontrol et.</p>
+<p>Telefonun için gerekli sistem, güvenlik, ağ ve günlük kullanım araçlarını keşfet. Format sonrası gerekli Google servislerini, sistem bileşenlerini ve temel uygulamaları kolayca bul.</p>
 <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Uygulama, araç veya kategori ara..." aria-label="Uygulama ara"></div>
 </div>
 <div class="hero-orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-ring two"></div><div class="hero-cube">🤖</div><div class="float-chip chip-one">✦ Liquid Glass</div><div class="float-chip chip-two">⚡ Akıllı keşif</div></div>
@@ -59,25 +59,12 @@ footer{border-top:1px solid var(--border);padding:30px 0;margin-top:45px;color:v
 <div class="featured-icon">📶</div>
 </div>
 </section>
-<section class="section" id="compatibility">
-<div class="section-head"><div><h2>Android uyumluluk kontrolü</h2><p>Kullandığın Android sürümünü seç, katalogdaki doğrulanmış gereksinimleri karşılaştır.</p></div><span class="count">Cihaz kontrol merkezi</span></div>
-<div class="compat-panel">
-<div class="compat-controls">
-<div class="compat-field"><label class="field-label" for="androidVersion">Telefonundaki Android sürümü</label><select class="compat-select" id="androidVersion">
-<option value="5">Android 5.0 Lollipop</option><option value="6">Android 6.0 Marshmallow</option><option value="7">Android 7.0 Nougat</option><option value="8">Android 8.0 Oreo</option><option value="9">Android 9 Pie</option><option value="10">Android 10</option><option value="11" selected>Android 11</option><option value="12">Android 12</option><option value="13">Android 13</option><option value="14">Android 14</option><option value="15">Android 15</option><option value="16">Android 16</option>
-</select></div>
-<div class="compat-field"><label class="field-label" for="compatFilter">Kontrol türü</label><select class="compat-select" id="compatFilter"><option value="all">Tüm uygulamalar</option><option value="known">Gereksinimi doğrulanmış olanlar</option><option value="unknown">Gereksinimi henüz doğrulanmayanlar</option></select></div>
-<button class="compat-action" id="checkCompatBtn" type="button">Uyumluluğu kontrol et</button>
-</div>
-<div class="compat-result" id="compatResult" aria-live="polite"><strong>Android 11 seçili.</strong> Kontrolü başlattığında uygulama kataloğundaki minimum Android gereksinimleri karşılaştırılır.</div>
-<div id="compatResultsWrap" hidden><div class="compat-stats" id="compatStats"></div><div class="compat-list" id="compatList"></div></div>
-<p class="warning">Önemli: Bu araç, Apps Store kataloğuna girilmiş minimum Android sürüm bilgilerini karşılaştırır. Telefonunda uygulamanın kesin olarak kurulacağını garanti etmez. Play Store; cihaz modeli, işlemci mimarisi, bölge, geliştirici kısıtları ve diğer koşulları ayrıca kontrol eder. Android sürümünü burada kendin seçersin; web sitesi cihazından otomatik olarak okuyamaz.</p>
-</div></section>
+
 <section class="section">
 <div class="section-head"><div><h2>Profesyonel uygulama merkezi</h2><p>Android cihazlar için seçilmiş temel ve teknik uygulamalar.</p></div><span id="appCount" class="count"></span></div>
 <div class="categories" id="categories"></div><div class="grid" id="appGrid"></div><div class="empty" id="empty">Aradığın uygulama bulunamadı.</div>
 </section>
-<div class="info-strip"><div class="info-icon">🛡️</div><div><strong>Güvenli indirme hatırlatması</strong><p>APK yüklerken geliştiriciyi ve uygulama imzasını kontrol et. Android, dış kaynaklardan indirilen APK dosyalarının kurulumunda kullanıcı onayı isteyebilir.</p></div></div>
+<div class="info-strip"><div class="info-icon">🛡️</div><div><strong>Format sonrası kurulum rehberi</strong><p>Önce sistem güncellemelerini ve Google Play Store güncellemelerini tamamla. Google Play Hizmetleri ve Android System WebView gibi temel bileşenleri yalnızca Play Store veya cihaz üreticisinin sistem güncelleme ekranından güncelle. Her bileşen her telefona ayrı APK olarak kurulmaz.</p></div></div>
 </main>
 <footer><div class="container"><div class="footer-brand">Apps Store</div>Profesyonel Android Merkezi · Seçilmiş uygulamalar ve uyumluluk bilgileri.<br>© <span id="year"></span> Apps Store · Tüm hakları saklıdır.<br>Apps Store bağımsız bir uygulama kataloğudur; üçüncü taraf uygulamalar ilgili geliştiricilerine aittir.</div></footer>
 <div class="modal" id="appModal" onclick="modalBackdrop(event)"><div class="modal-box">
@@ -86,37 +73,41 @@ footer{border-top:1px solid var(--border);padding:30px 0;margin-top:45px;color:v
 <p class="modal-desc" id="modalDescription"></p><div class="download-title">İndirme yöntemini seç</div>
 <button class="download-option" id="playButton"><span class="option-icon">▶</span><span><strong>Google Play'den indir</strong><small>Uygulamayı Play Store'da aç.</small></span></button>
 <button class="download-option" id="apkButton" disabled><span class="option-icon">↓</span><span><strong>APK henüz mevcut değil</strong><small>APK indirme bağlantısı daha sonra eklenecek.</small></span></button>
-<div class="release-info" id="releaseInfo" style="display:none"></div><div class="android-requirements" id="appCompatibilityInfo"></div><p class="warning" id="modalWarning">APK dosyalarını yalnızca güvendiğin kaynaklardan indir.</p>
+<div class="release-info" id="releaseInfo" style="display:none"></div><p class="warning" id="modalWarning">APK dosyalarını yalnızca güvendiğin kaynaklardan indir.</p>
 </div></div>
 <script>
 const applications = [
-{id:"wifi-device",name:"WiFi Device - Ağ Kontrol Uygulaması",category:"Ağ ve bağlantı",icon:"📶",description:"Wi-Fi ağındaki cihazları keşfetmek ve ağını kontrol etmek için yardımcı uygulama.",github:{owner:"Mustafaktas96",repo:"WiFiDeviceScanner"},featured:true,minAndroid:8,requirementsNote:"Minimum Android 8.0 Oreo ve üzeri."},
-{id:"aida64",name:"AIDA64",category:"Sistem ve cihaz",icon:"📱",description:"Telefonun donanımını, işlemcisini, sensörlerini ve sistem bilgilerini görüntüle.",packageName:"com.finalwire.aida64",minAndroid:null},
-{id:"devcheck",name:"DevCheck",category:"Sistem ve cihaz",icon:"🧩",description:"Donanım, pil, bellek ve sistem durumunu ayrıntılı incele.",packageName:"flar2.devcheck",minAndroid:null},
-{id:"accubattery",name:"AccuBattery",category:"Sistem ve cihaz",icon:"🔋",description:"Pil kullanımı, şarj alışkanlıkları ve pil sağlığı tahmini.",packageName:"com.digibites.accubattery",minAndroid:null},
-{id:"cpu-z",name:"CPU-Z",category:"Sistem ve cihaz",icon:"⚙️",description:"İşlemci, cihaz ve donanım bilgilerini görüntüle.",packageName:"com.cpuid.cpu_z",minAndroid:null},
-{id:"bitwarden",name:"Bitwarden",category:"Güvenlik ve gizlilik",icon:"🔐",description:"Parolalarını ve güvenli notlarını yönet.",packageName:"com.x8bit.bitwarden",minAndroid:null},
-{id:"authenticator",name:"Google Authenticator",category:"Güvenlik ve gizlilik",icon:"🔑",description:"İki adımlı doğrulama kodları oluştur.",packageName:"com.google.android.apps.authenticator2",minAndroid:null},
-{id:"malwarebytes",name:"Malwarebytes",category:"Güvenlik ve gizlilik",icon:"🛡️",description:"Mobil güvenlik ve zararlı yazılım tarama araçları.",packageName:"org.malwarebytes.antimalware",minAndroid:null},
-{id:"proton-vpn",name:"Proton VPN",category:"Güvenlik ve gizlilik",icon:"🌐",description:"Gizlilik odaklı VPN hizmeti.",packageName:"ch.protonvpn.android",minAndroid:null},
-{id:"fing",name:"Fing",category:"Ağ ve bağlantı",icon:"📡",description:"Yerel ağdaki cihazları keşfetmeye yardımcı olur.",packageName:"com.overlook.android.fing",minAndroid:null},
-{id:"wifiman",name:"WiFiman",category:"Ağ ve bağlantı",icon:"📶",description:"Wi-Fi ve ağ bağlantısı analizi araçları.",packageName:"com.ubnt.usurvey",minAndroid:null},
-{id:"speedtest",name:"Speedtest",category:"Ağ ve bağlantı",icon:"⚡",description:"İnternet bağlantısının indirme ve yükleme hızını ölç.",packageName:"org.zwanoo.android.speedtest",minAndroid:null},
-{id:"files",name:"Files by Google",category:"Dosya ve depolama",icon:"📁",description:"Dosyaları yönet, paylaş ve depolama alanını düzenle.",packageName:"com.google.android.apps.nbu.files",minAndroid:null},
-{id:"localsend",name:"LocalSend",category:"Dosya ve depolama",icon:"📤",description:"Aynı ağdaki cihazlar arasında dosya aktar.",packageName:"org.localsend.localsend_app",minAndroid:null},
-{id:"photos",name:"Google Fotoğraflar",category:"Dosya ve depolama",icon:"🖼️",description:"Fotoğraf ve videolarını düzenle ve yedekle.",packageName:"com.google.android.apps.photos",minAndroid:null},
-{id:"drive",name:"Google Drive",category:"Dosya ve depolama",icon:"☁️",description:"Dosyalarını bulutta sakla ve paylaş.",packageName:"com.google.android.apps.docs",minAndroid:null},
-{id:"firefox",name:"Mozilla Firefox",category:"İnternet ve tarayıcı",icon:"🦊",description:"Gizlilik özellikleri ve eklenti desteği sunan tarayıcı.",packageName:"org.mozilla.firefox",minAndroid:null},
-{id:"chrome",name:"Google Chrome",category:"İnternet ve tarayıcı",icon:"🌐",description:"Google'ın internet tarayıcısı.",packageName:"com.android.chrome",minAndroid:null},
-{id:"brave",name:"Brave Browser",category:"İnternet ve tarayıcı",icon:"🦁",description:"Gizlilik ve izleyici engelleme özellikleri sunan tarayıcı.",packageName:"com.brave.browser",minAndroid:null},
-{id:"whatsapp",name:"WhatsApp",category:"İletişim",icon:"💬",description:"Mesajlaşma, sesli ve görüntülü görüşme.",packageName:"com.whatsapp",minAndroid:null},
-{id:"telegram",name:"Telegram",category:"İletişim",icon:"✈️",description:"Mesajlaşma, gruplar ve kanallar.",packageName:"org.telegram.messenger",minAndroid:null},
-{id:"gmail",name:"Gmail",category:"İletişim",icon:"✉️",description:"E-posta yönetimi.",packageName:"com.google.android.gm",minAndroid:null},
-{id:"vlc",name:"VLC Media Player",category:"Medya ve içerik",icon:"🎬",description:"Video ve ses dosyalarını oynat.",packageName:"org.videolan.vlc",minAndroid:null},
-{id:"keep",name:"Google Keep",category:"Medya ve içerik",icon:"📝",description:"Notlar, listeler ve hatırlatıcılar.",packageName:"com.google.android.keep",minAndroid:null},
-{id:"maps",name:"Google Maps",category:"Profesyonel araçlar",icon:"🗺️",description:"Haritalar, yol tarifi ve yer keşfi.",packageName:"com.google.android.apps.maps",minAndroid:null},
-{id:"translate",name:"Google Çeviri",category:"Profesyonel araçlar",icon:"🌍",description:"Metinleri ve dilleri çevir.",packageName:"com.google.android.apps.translate",minAndroid:null},
-{id:"microsoft-365",name:"Microsoft 365",category:"Profesyonel araçlar",icon:"📘",description:"Word, Excel ve diğer Microsoft üretkenlik araçları.",packageName:"com.microsoft.office.officehubrow",minAndroid:null}
+{"id":"wifi-device","name":"WiFi Device - Ağ Kontrol Uygulaması","category":"Ağ ve bağlantı","icon":"📶","description":"Wi-Fi ağındaki cihazları keşfetmek ve ağını kontrol etmek için yardımcı uygulama.","github":{"owner":"Mustafaktas96","repo":"WiFiDeviceScanner"},"featured":true},
+{"id":"play-store","name":"Google Play Store","category":"Google servisleri","icon":"▶️","description":"Android uygulamalarını keşfetmek, yüklemek ve güncellemek için resmi mağaza.","packageName":"com.android.vending"},
+{"id":"play-services","name":"Google Play Hizmetleri","category":"Google servisleri","icon":"🧩","description":"Google oturumu, konum, bildirimler ve birçok uygulamanın kullandığı temel arka plan bileşeni. Genellikle sistemle gelir; rastgele APK yüklemeyin.","packageName":"com.google.android.gms","component":true},
+{"id":"google","name":"Google","category":"Google servisleri","icon":"🔎","description":"Google Arama, Discover ve Asistan özellikleri.","packageName":"com.google.android.googlequicksearchbox"},
+{"id":"gmail","name":"Gmail","category":"Google servisleri","icon":"✉️","description":"E-posta yönetimi.","packageName":"com.google.android.gm"},
+{"id":"maps","name":"Google Haritalar","category":"Google servisleri","icon":"🗺️","description":"Navigasyon, yol tarifi ve yer keşfi.","packageName":"com.google.android.apps.maps"},
+{"id":"photos","name":"Google Fotoğraflar","category":"Google servisleri","icon":"🖼️","description":"Fotoğraf ve videoları görüntüleme, düzenleme ve yedekleme.","packageName":"com.google.android.apps.photos"},
+{"id":"drive","name":"Google Drive","category":"Google servisleri","icon":"☁️","description":"Dosyaları bulutta saklama ve paylaşma.","packageName":"com.google.android.apps.docs"},
+{"id":"youtube","name":"YouTube","category":"Google servisleri","icon":"▶️","description":"Video izleme ve içerik keşfetme.","packageName":"com.google.android.youtube"},
+{"id":"gboard","name":"Gboard","category":"Temel uygulamalar","icon":"⌨️","description":"Google klavye, sesle yazma ve çok dilli giriş.","packageName":"com.google.android.inputmethod.latin"},
+{"id":"files","name":"Files by Google","category":"Temel uygulamalar","icon":"📁","description":"Dosya yönetimi, depolama temizliği ve paylaşım.","packageName":"com.google.android.apps.nbu.files"},
+{"id":"calendar","name":"Google Takvim","category":"Temel uygulamalar","icon":"📅","description":"Takvim, etkinlik ve hatırlatıcı yönetimi.","packageName":"com.google.android.calendar"},
+{"id":"contacts","name":"Google Kişiler","category":"Temel uygulamalar","icon":"👤","description":"Kişileri düzenleme ve Google hesabıyla eşitleme.","packageName":"com.google.android.contacts"},
+{"id":"messages","name":"Google Mesajlar","category":"Temel uygulamalar","icon":"💬","description":"SMS ve desteklenen cihazlarda RCS mesajlaşma.","packageName":"com.google.android.apps.messaging"},
+{"id":"phone","name":"Google Telefon","category":"Temel uygulamalar","icon":"📞","description":"Arama uygulaması; bazı cihazlarda varsayılan telefon uygulaması farklı olabilir.","packageName":"com.google.android.dialer"},
+{"id":"webview","name":"Android System WebView","category":"Sistem bileşenleri","icon":"🌐","description":"Uygulamaların web içeriği göstermesini sağlayan sistem bileşeni. Bazı cihazlarda Chrome tarafından sağlanır; Play Store üzerinden güncelleyin.","packageName":"com.google.android.webview","component":true},
+{"id":"chrome","name":"Google Chrome","category":"Temel uygulamalar","icon":"🌐","description":"İnternet tarayıcısı; bazı cihazlarda WebView güncellemeleriyle de ilişkilidir.","packageName":"com.android.chrome"},
+{"id":"android-auto","name":"Android Auto","category":"Temel uygulamalar","icon":"🚘","description":"Uyumlu araç ekranlarında telefon özelliklerini kullanma.","packageName":"com.google.android.projection.gearhead"},
+{"id":"authenticator","name":"Google Authenticator","category":"Güvenlik ve gizlilik","icon":"🔐","description":"İki adımlı doğrulama kodları oluşturma.","packageName":"com.google.android.apps.authenticator2"},
+{"id":"bitwarden","name":"Bitwarden","category":"Güvenlik ve gizlilik","icon":"🔑","description":"Parola ve güvenli not yönetimi.","packageName":"com.x8bit.bitwarden"},
+{"id":"malwarebytes","name":"Malwarebytes","category":"Güvenlik ve gizlilik","icon":"🛡️","description":"Mobil güvenlik ve zararlı yazılım tarama araçları.","packageName":"org.malwarebytes.antimalware"},
+{"id":"firefox","name":"Mozilla Firefox","category":"İnternet ve tarayıcı","icon":"🦊","description":"Gizlilik özellikleri ve eklenti desteği sunan tarayıcı.","packageName":"org.mozilla.firefox"},
+{"id":"whatsapp","name":"WhatsApp","category":"İletişim","icon":"💬","description":"Mesajlaşma, sesli ve görüntülü görüşme.","packageName":"com.whatsapp"},
+{"id":"telegram","name":"Telegram","category":"İletişim","icon":"✈️","description":"Mesajlaşma, gruplar ve kanallar.","packageName":"org.telegram.messenger"},
+{"id":"localsend","name":"LocalSend","category":"Dosya ve depolama","icon":"📤","description":"Aynı yerel ağdaki cihazlar arasında dosya aktarımı.","packageName":"org.localsend.localsend_app"},
+{"id":"vlc","name":"VLC Media Player","category":"Medya ve içerik","icon":"🎬","description":"Çok sayıda video ve ses biçimini oynatır.","packageName":"org.videolan.vlc"},
+{"id":"aida64","name":"AIDA64","category":"Sistem ve cihaz","icon":"📱","description":"Telefonun donanımını, işlemcisini ve sensörlerini görüntüle.","packageName":"com.finalwire.aida64"},
+{"id":"devcheck","name":"DevCheck","category":"Sistem ve cihaz","icon":"🧩","description":"Donanım, pil, bellek ve sistem durumunu incele.","packageName":"flar2.devcheck"},
+{"id":"accubattery","name":"AccuBattery","category":"Sistem ve cihaz","icon":"🔋","description":"Pil kullanımı, şarj alışkanlıkları ve pil sağlığı tahmini.","packageName":"com.digibites.accubattery"},
+{"id":"fing","name":"Fing","category":"Ağ ve bağlantı","icon":"📡","description":"Yerel ağdaki cihazları keşfetmeye yardımcı olur.","packageName":"com.overlook.android.fing"},
+{"id":"speedtest","name":"Speedtest","category":"Ağ ve bağlantı","icon":"⚡","description":"İnternet bağlantısının indirme ve yükleme hızını ölç.","packageName":"org.zwanoo.android.speedtest"}
 ];
 const state={category:"Tümü",search:"",releases:{}};
 const $=id=>document.getElementById(id);
@@ -128,7 +119,7 @@ function setCategory(c){state.category=c;renderCategories();renderApps();}
 function renderApps(){
  const list=applications.filter(a=>(state.category==="Tümü"||a.category===state.category)&&(a.name+" "+a.category+" "+a.description).toLocaleLowerCase("tr").includes(state.search.toLocaleLowerCase("tr"))&&!a.featured);
  $("appCount").textContent=list.length+" uygulama";$("empty").style.display=list.length?"none":"block";
- $("appGrid").innerHTML=list.map((a,i)=>`<article class="app-card" style="animation-delay:${Math.min(i*35,350)}ms" onclick="openDetails('${a.id}')"><div class="app-top"><div class="app-icon">${esc(a.icon)}</div><div><div class="app-name">${esc(a.name)}</div><div class="app-category">${esc(a.category)}</div></div></div><div class="app-desc">${esc(a.description)}</div><div class="app-meta">Minimum Android: <b>${a.minAndroid!==null&&a.minAndroid!==undefined?"Android "+esc(a.minAndroid)+"+":"Doğrulanmadı"}</b></div><div class="card-actions"><button class="mini-btn" onclick="event.stopPropagation();openPlay('${a.id}')">Google Play</button><button class="mini-btn primary" onclick="event.stopPropagation();openDetails('${a.id}')">İncele</button></div>${a.github?'<span class="github-tag">↻ Otomatik sürüm kontrolü</span>':""}</article>`).join("");
+ $("appGrid").innerHTML=list.map((a,i)=>`<article class="app-card" style="animation-delay:${Math.min(i*35,350)}ms" onclick="openDetails('${a.id}')"><div class="app-top"><div class="app-icon">${esc(a.icon)}</div><div><div class="app-name">${esc(a.name)}</div><div class="app-category">${esc(a.category)}</div></div></div><div class="app-desc">${esc(a.description)}</div><div class="card-actions"><button class="mini-btn" onclick="event.stopPropagation();openPlay('${a.id}')">Google Play</button><button class="mini-btn primary" onclick="event.stopPropagation();openDetails('${a.id}')">İncele</button></div>${a.github?'<span class="github-tag">↻ Otomatik sürüm kontrolü</span>':""}</article>`).join("");
 }
 function openPlay(id){const a=applications.find(x=>x.id===id);const u=a&&playUrl(a);if(u)window.open(u,"_blank","noopener");}
 function openDetails(id){
@@ -136,12 +127,8 @@ function openDetails(id){
  $("modalIcon").textContent=a.icon;$("modalName").textContent=a.name;$("modalCategory").textContent=a.category;$("modalDescription").textContent=a.description;
  const p=playUrl(a),pb=$("playButton");pb.disabled=!p;pb.querySelector("small").textContent=p?"Uygulamayı Google Play'de aç.":"Play Store bağlantısı henüz eklenmedi.";pb.onclick=()=>{if(p)window.open(p,"_blank","noopener");};
  const u=apkUrl(a),ab=$("apkButton");ab.disabled=!u;ab.querySelector("strong").textContent=u?"APK olarak indir":"APK henüz mevcut değil";ab.querySelector("small").textContent=u?"Tanımlanmış APK dosyasını indir.":"APK indirme bağlantısı daha sonra eklenecek.";ab.onclick=()=>{if(u)window.open(u,"_blank","noopener");};
- const selected=Number($("androidVersion").value),known=a.minAndroid!==null&&a.minAndroid!==undefined&&Number.isFinite(Number(a.minAndroid));
- let cls="unknown",status="Bu uygulamanın minimum Android sürümü henüz Apps Store tarafından doğrulanmadı. Kesin cihaz uyumluluğu için Google Play sayfasındaki cihaz uygunluğu bilgisini kontrol et.";
- if(known){cls=selected>=Number(a.minAndroid)?"ok":"no";status=selected>=Number(a.minAndroid)?`Android ${selected}, minimum Android ${a.minAndroid} gereksinimini karşılıyor.`:`Android ${selected}, minimum Android ${a.minAndroid} gereksiniminin altında.`;}
- $("appCompatibilityInfo").innerHTML=`<h3>📱 Android sürüm gereksinimleri</h3><div class="android-requirements-grid"><div class="android-req-cell"><span>Minimum Android sürümü</span><strong>${known?"Android "+esc(a.minAndroid)+" ve üzeri":"Henüz doğrulanmadı"}</strong></div><div class="android-req-cell"><span>Seçtiğin sürüm</span><strong>Android ${selected}</strong></div></div><div class="android-req-status ${cls}">${esc(status)}</div>${p?`<a class="android-req-source" href="${esc(p)}" target="_blank" rel="noopener">Google Play'de kontrol et ↗</a>`:""}<p class="warning">Not: İşlemci mimarisi, cihaz modeli, ülke ve geliştirici kısıtlamaları nedeniyle yükleme uygunluğu ayrıca değişebilir.</p>`;
  const ri=$("releaseInfo");if(a.github){const r=state.releases[a.id];ri.style.display="block";ri.innerHTML=r?`<strong>GitHub sürümü:</strong> ${esc(r.version)}<br><strong>Durum:</strong> ${r.apk?"APK dosyası hazır":"APK dosyası bulunamadı"}<br><strong>Yayın tarihi:</strong> ${esc(r.date||"Belirtilmemiş")}`:"GitHub sürümü kontrol ediliyor...";}else ri.style.display="none";
- $("modalWarning").textContent=a.github?"GitHub üzerinden indirilen APK dosyasının kurulumunu Android güvenlik onayıyla tamamlayabilirsin.":"APK bağlantısı henüz eklenmemiştir. Şimdilik Google Play üzerinden indirebilirsin.";
+ $("modalWarning").textContent=a.component?"Bu bir Android sistem bileşenidir. Her cihazda farklı sunulabilir. Rastgele APK kurmayın; yalnızca Google Play veya cihaz üreticisinin sistem güncelleme ekranını kullanın.":(a.github?"GitHub üzerinden indirilen APK dosyasının kurulumunu Android güvenlik onayıyla tamamlayabilirsin.":"APK bağlantısı henüz eklenmemiştir. Şimdilik Google Play üzerinden indirebilirsin.");
  $("appModal").classList.add("show");
 }
 function closeModal(){$("appModal").classList.remove("show");}
@@ -153,22 +140,8 @@ async function checkGitHubRelease(a){
  if(a.featured){const r=state.releases[a.id];$("featuredStatus").textContent=r.apk?"✓ Son sürüm: "+r.version+" · APK indirilebilir":"Son sürüm: "+r.version+" · APK dosyası bulunamadı";}
  if($("appModal").classList.contains("show")&&$("modalName").textContent===a.name)openDetails(a.id);
 }
-function runCompatibilityCheck(){
- const wrap=$("compatResultsWrap"),btn=$("checkCompatBtn");
- if(!wrap.hidden){wrap.hidden=true;btn.textContent="Uyumluluğu kontrol et";return;}
- const version=Number($("androidVersion").value),filter=$("compatFilter").value;
- const known=applications.filter(a=>a.minAndroid!==null&&a.minAndroid!==undefined),compatible=known.filter(a=>Number(a.minAndroid)<=version),incompatible=known.filter(a=>Number(a.minAndroid)>version),unknown=applications.filter(a=>a.minAndroid===null||a.minAndroid===undefined);
- const shown=applications.filter(a=>filter==="known"?(a.minAndroid!==null&&a.minAndroid!==undefined):filter==="unknown"?(a.minAndroid===null||a.minAndroid===undefined):true);
- $("compatResult").innerHTML=`<strong>Android ${version} için kontrol tamamlandı.</strong><br>Bir uygulamaya dokunarak detaylarını ve Android sürüm gereksinimini görüntüleyebilirsin.`;
- $("compatStats").innerHTML=`<div class="compat-stat"><b>${compatible.length}</b><span>Gereksinimi karşılayan</span></div><div class="compat-stat"><b>${incompatible.length}</b><span>Gereksinimi karşılamayan</span></div><div class="compat-stat"><b>${unknown.length}</b><span>Gereksinimi doğrulanmayan</span></div>`;
- $("compatList").innerHTML=shown.map(a=>{let label="Bilgi bekleniyor",cls="unknown";if(a.minAndroid!==null&&a.minAndroid!==undefined){if(Number(a.minAndroid)<=version){label="Uyumlu";cls="ok";}else{label="Uyumsuz";cls="no";}}return `<button type="button" class="compat-item" onclick="openDetails('${a.id}')"><span>${esc(a.name)}</span><span class="compat-pill ${cls}">${label}</span></button>`;}).join("");
- wrap.hidden=false;btn.textContent="Sonuçları gizle";
-}
 $("searchInput").addEventListener("input",e=>{state.search=e.target.value;renderApps();});
 $("year").textContent=new Date().getFullYear();renderCategories();renderApps();
-$("checkCompatBtn").addEventListener("click",runCompatibilityCheck);
-$("androidVersion").addEventListener("change",()=>{if(!$("compatResultsWrap").hidden){$("compatResultsWrap").hidden=true;runCompatibilityCheck();}if($("appModal").classList.contains("show")){const a=applications.find(x=>x.name===$("modalName").textContent);if(a)openDetails(a.id);}});
-$("compatFilter").addEventListener("change",()=>{if(!$("compatResultsWrap").hidden){$("compatResultsWrap").hidden=true;runCompatibilityCheck();}});
 applications.filter(a=>a.github).forEach(checkGitHubRelease);
 </script>
 </body>
